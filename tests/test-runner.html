@@ -20,6 +20,7 @@
     import './answer-srs-suite.js';
     import './content-suite.js';
     import './engine-suite.js';
+    import './game-suite.js';
     const log = document.getElementById('log');
     const { failed, passed, total } = await runAll((l) => (log.textContent += l + '\n'));
     const r = document.getElementById('result');

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "consumables": [
+    { "id": "streak-freeze", "icon": "🧊", "title": "Streak-Freeze", "desc": "Rettet deinen Streak, wenn du einen Tag verpasst. Wird automatisch eingesetzt.", "price": 50, "max": 2 },
+    { "id": "heart-one", "icon": "💗", "title": "+1 Herz", "desc": "Ein Herz sofort zurück.", "price": 10 },
+    { "id": "heart-refill", "icon": "❤️", "title": "Alle Herzen", "desc": "Füllt alle Herzen auf.", "price": 30 }
+  ]
+}

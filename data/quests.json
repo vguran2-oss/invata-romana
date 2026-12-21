@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "perDay": 3,
+  "allDoneBonus": 20,
+  "pool": [
+    { "id": "q-lessons-1", "icon": "📗", "text": "Schließe 1 Lektion ab", "metric": "lessons", "goal": 1, "reward": 8 },
+    { "id": "q-lessons-2", "icon": "📘", "text": "Schließe 2 Lektionen ab", "metric": "lessons", "goal": 2, "reward": 15 },
+    { "id": "q-xp-50", "icon": "✨", "text": "Sammle 50 XP", "metric": "xp", "goal": 50, "reward": 10 },
+    { "id": "q-correct-20", "icon": "✅", "text": "Beantworte 20 Aufgaben richtig", "metric": "correct", "goal": 20, "reward": 10 },
+    { "id": "q-correct-40", "icon": "🎯", "text": "Beantworte 40 Aufgaben richtig", "metric": "correct", "goal": 40, "reward": 15 },
+    { "id": "q-perfect", "icon": "💯", "text": "Schaffe eine Lektion ohne Fehler", "metric": "perfect", "goal": 1, "reward": 20 },
+    { "id": "q-combo-8", "icon": "🔥", "text": "Erreiche 8 richtige Antworten in Folge", "metric": "combo", "goal": 8, "reward": 15 },
+    { "id": "q-review", "icon": "🔁", "text": "Mache eine Wiederholung", "metric": "review", "goal": 1, "reward": 10 }
+  ]
+}

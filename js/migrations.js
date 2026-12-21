@@ -2,7 +2,19 @@
 // Regel: Ein App-Update darf alte Spielstände NIE zurücksetzen, sondern migriert sie.
 // Neue Schema-Version = SCHEMA_VERSION erhöhen + Eintrag in MIGRATIONS ergänzen.
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
+
+export const defaultCounters = () => ({
+  perfectLessons: 0,
+  reviewsDone: 0,
+  bestCombo: 0,
+  heartsLost: 0,
+  itemsBought: 0,
+  coinsEarned: 0,
+  questsDone: 0,
+  allQuestDays: 0,
+  freezesUsed: 0,
+});
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -20,6 +32,7 @@ export function defaultSave(now = Date.now()) {
       heartsUpdatedAt: now,
     },
     settings: { sound: true, theme: 'auto', ttsRate: 0.9, autoAudio: true, speaking: false },
+    counters: defaultCounters(), // Zähler für Erfolge (Phase 3)
     progress: {}, // { "u01-l1": { status, bestScore, completedAt } }
     words: {}, // SRS-Karten pro Wort-ID
     inventory: { owned: [], equipped: {} },
@@ -50,6 +63,16 @@ export const MIGRATIONS = {
   },
   // Version 2 (Phase 2): neue Einstellungen autoAudio und speaking. Vorhandene Werte bleiben unberührt.
   2: (save) => fillDefaults(save, { settings: { autoAudio: true, speaking: false } }),
+  // Version 3 (Phase 3): Zähler für Erfolge. Aus vorhandenen Daten so gut wie möglich abgeleitet.
+  3: (save) => {
+    const hadCounters = save.counters !== undefined;
+    fillDefaults(save, { counters: defaultCounters() });
+    if (!hadCounters) {
+      save.counters.coinsEarned = save.profile?.coins ?? 0;
+      save.counters.perfectLessons = Object.values(save.progress ?? {}).filter((p) => p.bestScore === 1).length;
+    }
+    return save;
+  },
 };
 
 function migrationError(code, message) {
@@ -88,7 +111,7 @@ export function validateSave(save) {
   const problems = [];
   if (!isPlainObject(save)) return ['Kein Objekt'];
   if (save.schemaVersion !== SCHEMA_VERSION) problems.push('schemaVersion stimmt nicht');
-  for (const key of ['meta', 'profile', 'settings', 'progress', 'words', 'inventory', 'quests', 'achievements', 'stats']) {
+  for (const key of ['meta', 'profile', 'settings', 'counters', 'progress', 'words', 'inventory', 'quests', 'achievements', 'stats']) {
     if (!isPlainObject(save[key])) problems.push(`Feld "${key}" fehlt oder ist ungültig`);
   }
   if (isPlainObject(save.profile)) {

@@ -3,6 +3,7 @@ import './suite.js';
 import './answer-srs-suite.js';
 import './content-suite.js';
 import './engine-suite.js';
+import './game-suite.js';
 
 console.log('Brădut – Tests (Node)\n');
 const { failed } = await runAll();
