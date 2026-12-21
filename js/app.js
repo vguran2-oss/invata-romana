@@ -3,16 +3,25 @@ import { createMemoryStorage } from './storage-backup.js';
 import { SaveManager } from './save-manager.js';
 import { buildExport, parseImport } from './export-import.js';
 import { createRouter } from './router.js';
+import { loadContent } from './content.js';
+import { detectAudio, speak } from './audio.js';
+import { dueCount, isUnlocked, learnedWordCount, reviewCandidates } from './learning.js';
+import { pathHTML } from './views/path.js';
+import { runLesson } from './views/lesson.js';
 import { confirmDialog, infoDialog, toast, downloadFile, formatDate, mascotSVG, esc } from './ui.js';
 
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.2.0';
 const root = document.getElementById('app');
 
 let manager;
+let content = null;
+let audioInfo = { tts: false, roVoice: false, stt: false };
 let persisted = null;
 let route = 'home';
 let backendName = 'indexeddb';
 let lsAvailable = true;
+let activeLesson = null;
+let scrollToCurrent = false;
 
 function pickLocalStorage() {
   try {
@@ -43,7 +52,7 @@ function applyTheme() {
   else delete document.documentElement.dataset.theme;
 }
 
-function shell(content) {
+function shell(content_) {
   const s = manager.state;
   return `
     <div class="shell">
@@ -52,9 +61,10 @@ function shell(content) {
         <span class="chip" aria-label="${s.profile.xp} Erfahrungspunkte">✨ ${s.profile.xp} XP</span>
         <span class="chip" aria-label="${s.profile.coins} Lei">🪙 ${s.profile.coins}</span>
       </header>
-      <main id="main" tabindex="-1">${content}</main>
+      <main id="main" tabindex="-1">${content_}</main>
       <nav class="tabbar" aria-label="Hauptmenü">
-        <a href="#/home" ${route === 'home' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">🏠</span>Start</a>
+        <a href="#/home" ${route === 'home' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">🏠</span>Lernen</a>
+        <a href="#/review" ${route === 'review' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">🔁</span>Wiederholen</a>
         <a href="#/settings" ${route === 'settings' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">⚙️</span>Einstellungen</a>
       </nav>
     </div>`;
@@ -69,27 +79,42 @@ function backupBanner() {
   </section>`;
 }
 
+function audioNote() {
+  if (!audioInfo.tts) {
+    return `<section class="card warn"><p><strong>🔇 Keine Sprachausgabe.</strong> Dieser Browser kann keine Wörter vorlesen. Die App funktioniert trotzdem, Hörübungen werden ausgelassen.</p></section>`;
+  }
+  if (!audioInfo.roVoice) {
+    return `<section class="card warn"><p><strong>🔇 Keine rumänische Stimme gefunden.</strong> Hörübungen werden ausgelassen. Du kannst in den Geräte-Einstellungen eine rumänische Stimme installieren (Sprachausgabe → Rumänisch).</p></section>`;
+  }
+  return '';
+}
+
 function homeView() {
   const s = manager.state;
-  const src = { primary: 'IndexedDB', snapshot: 'Backup (localStorage)', new: 'neu angelegt' }[manager.loadSource];
+  const due = dueCount(content, s.words, Date.now());
+  const learned = learnedWordCount(s.words);
+  const greeting = learned === 0 && Object.keys(s.progress).length === 0 ? 'Salut! Ich bin Brădut. Starte unten deine erste Lektion.' : 'Bun venit înapoi! Schön, dass du wieder da bist.';
   return `
     ${backupBanner()}
-    <section class="card hero">
-      ${mascotSVG()}
-      <h1>Salut! Ich bin Brădut.</h1>
-      <p>Bald lernen wir zusammen Rumänisch. Die Lektionen kommen in Phase 2 – heute testen wir das Speichersystem.</p>
+    <section class="card hero compact">
+      <div class="hero-mascot">${mascotSVG()}</div>
+      <div>
+        <p class="speech">${esc(greeting)}</p>
+        <p class="hint-small">📚 ${learned} Wörter gelernt${due ? ` · 🔁 ${due} zum Wiederholen` : ''}</p>
+        ${due ? '<a class="btn small" href="#/review">Jetzt wiederholen</a>' : ''}
+      </div>
     </section>
-    <section class="card">
-      <h2>Speichertest (Phase 1)</h2>
-      <p>Jeder Klick wird sofort gespeichert. Lade die Seite neu – der Stand bleibt.</p>
-      <button class="btn success" data-action="demo-correct">✅ Richtig beantwortet (+10 XP, +1 🪙)</button>
-      <dl class="kv">
-        <dt>Geladen aus</dt><dd>${esc(src)}</dd>
-        <dt>Speichervorgänge</dt><dd>${s.meta.writeCount}</dd>
-        <dt>Zuletzt gespeichert</dt><dd>${formatDate(s.meta.lastWriteAt)}</dd>
-        <dt>Dauerhafter Speicher</dt><dd class="${persisted ? 'ok' : ''}">${persisted === null ? 'unbekannt' : persisted ? 'aktiv' : 'nicht gewährt'}</dd>
-      </dl>
-    </section>`;
+    ${audioNote()}
+    <div class="path">${pathHTML(content, s.progress)}</div>`;
+}
+
+function reviewEmptyView() {
+  return `<section class="card hero">
+    ${mascotSVG()}
+    <h1>Noch nichts zu wiederholen</h1>
+    <p>Schließe zuerst eine Lektion ab. Danach sammeln sich hier die Wörter, die du üben solltest, besonders die, bei denen du Fehler gemacht hast.</p>
+    <a class="btn" href="#/home">Zum Lernpfad</a>
+  </section>`;
 }
 
 function settingsView() {
@@ -107,6 +132,20 @@ function settingsView() {
       </label>
     </section>
     <section class="card">
+      <h2>🔊 Audio</h2>
+      <label class="check"><input type="checkbox" data-action="autoAudio" ${s.settings.autoAudio ? 'checked' : ''} ${audioInfo.tts ? '' : 'disabled'}> Wörter automatisch vorlesen</label>
+      <label class="check"><input type="checkbox" data-action="speaking" ${s.settings.speaking ? 'checked' : ''} ${audioInfo.stt ? '' : 'disabled'}> Sprechübungen (Mikrofon) ${audioInfo.stt ? '' : '<small>(nicht verfügbar)</small>'}</label>
+      <label class="field">Sprechtempo
+        <select data-action="ttsRate" ${audioInfo.tts ? '' : 'disabled'}>
+          <option value="0.7" ${s.settings.ttsRate === 0.7 ? 'selected' : ''}>Langsam</option>
+          <option value="0.9" ${s.settings.ttsRate === 0.9 ? 'selected' : ''}>Normal</option>
+          <option value="1" ${s.settings.ttsRate === 1 ? 'selected' : ''}>Schnell</option>
+        </select>
+      </label>
+      <button class="btn secondary" data-action="test-voice" ${audioInfo.tts ? '' : 'disabled'}>🔊 Stimme testen („Bună ziua!“)</button>
+      <p class="hint-small">Rumänische Stimme: ${audioInfo.roVoice ? '<span class="ok">gefunden</span>' : '<span class="bad">nicht gefunden</span>'}</p>
+    </section>
+    <section class="card">
       <h2>💾 Spielstand</h2>
       <p>Letztes Backup: <strong>${formatDate(s.meta.lastBackupAt)}</strong></p>
       <button class="btn" data-action="export">Spielstand sichern (Datei)</button>
@@ -119,6 +158,8 @@ function settingsView() {
         <dt>IndexedDB</dt><dd class="${h.backend && backendName === 'indexeddb' ? 'ok' : 'bad'}">${h.backend && backendName === 'indexeddb' ? 'ok' : 'Problem'}</dd>
         <dt>localStorage-Backup</dt><dd class="${h.snapshot && lsAvailable ? 'ok' : 'bad'}">${h.snapshot && lsAvailable ? 'ok' : 'Problem'}</dd>
         <dt>Dauerhafter Speicher</dt><dd>${persisted === null ? 'unbekannt' : persisted ? 'aktiv' : 'nicht gewährt'}</dd>
+        <dt>Zuletzt gespeichert</dt><dd>${formatDate(s.meta.lastWriteAt)}</dd>
+        <dt>Geladen aus</dt><dd>${{ primary: 'IndexedDB', snapshot: 'Backup', new: 'neu angelegt' }[manager.loadSource]}</dd>
         <dt>Schema-Version</dt><dd>${s.schemaVersion}</dd>
         <dt>App-Version</dt><dd>${APP_VERSION}</dd>
       </dl>
@@ -131,10 +172,73 @@ function settingsView() {
 }
 
 function render() {
-  root.innerHTML = shell(route === 'settings' ? settingsView() : homeView());
+  if (activeLesson) return; // während einer Lektion nicht neu zeichnen
+  const view = route === 'settings' ? settingsView() : route === 'review' ? reviewEmptyView() : homeView();
+  root.innerHTML = shell(view);
   applyTheme();
+  if (scrollToCurrent && route === 'home') {
+    scrollToCurrent = false;
+    root.querySelector('.station.current')?.scrollIntoView({ block: 'center' });
+  }
 }
 
+// ---------- Lektionen ----------
+function leaveLesson() {
+  activeLesson = null;
+  location.hash = '#/home';
+  render();
+}
+
+function startLesson(id) {
+  const entry = content.lessonById.get(id);
+  if (!entry || !isUnlocked(content, manager.state.progress, id)) {
+    toast('Diese Lektion ist noch gesperrt.');
+    location.hash = '#/home';
+    return;
+  }
+  const { lesson, unit } = entry;
+  activeLesson?.destroy();
+  activeLesson = runLesson({
+    root,
+    content,
+    manager,
+    audioInfo,
+    lesson,
+    title: lesson.test ? lesson.title : `${unit.title}: ${lesson.title}`,
+    tip: lesson.test ? unit.tip : lesson.tip,
+    spec: lesson.test ? { test: true, unitId: unit.id } : lesson,
+    onExit: leaveLesson,
+    onRestart: () => {
+      activeLesson = null;
+      startLesson(id);
+    },
+  });
+}
+
+function startReview() {
+  const ids = reviewCandidates(content, manager.state.words, Date.now(), 8);
+  if (!ids.length) {
+    render();
+    return;
+  }
+  activeLesson?.destroy();
+  activeLesson = runLesson({
+    root,
+    content,
+    manager,
+    audioInfo,
+    isReview: true,
+    title: 'Wiederholen',
+    spec: { words: ids },
+    onExit: leaveLesson,
+    onRestart: () => {
+      activeLesson = null;
+      startReview();
+    },
+  });
+}
+
+// ---------- Aktionen ----------
 async function doExport() {
   const { filename, text } = buildExport(manager.state);
   downloadFile(filename, text);
@@ -185,14 +289,20 @@ async function doReset() {
 
 root.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-action]');
-  if (!el) return;
+  if (!el || el.tagName === 'INPUT' || el.tagName === 'SELECT') return;
   try {
     switch (el.dataset.action) {
-      case 'demo-correct':
-        await manager.update((s) => {
-          s.profile.xp += 10;
-          s.profile.coins += 1;
-        });
+      case 'open-lesson':
+        if (el.dataset.state === 'locked') toast('Schließe zuerst die vorherige Lektion ab. 🔒');
+        else location.hash = '#/lesson/' + el.dataset.id;
+        break;
+      case 'unit-tip': {
+        const unit = content.units.find((u) => u.id === el.dataset.id);
+        await infoDialog({ title: unit.tip.title, text: `${unit.tip.html}<p class="hint-small"><strong>Ziel:</strong> ${esc(unit.goal)}</p>` });
+        break;
+      }
+      case 'test-voice':
+        if (!(await speak('Bună ziua!', { rate: manager.state.settings.ttsRate }))) toast('Keine Sprachausgabe möglich.');
         break;
       case 'export':
         await doExport();
@@ -211,12 +321,15 @@ root.addEventListener('click', async (e) => {
 });
 
 root.addEventListener('change', async (e) => {
+  const t = e.target;
   try {
-    if (e.target.matches('[data-action="theme"]')) {
-      await manager.update((s) => void (s.settings.theme = e.target.value));
-    } else if (e.target.id === 'import-file' && e.target.files[0]) {
-      const file = e.target.files[0];
-      e.target.value = '';
+    if (t.matches('[data-action="theme"]')) await manager.update((s) => void (s.settings.theme = t.value));
+    else if (t.matches('[data-action="autoAudio"]')) await manager.update((s) => void (s.settings.autoAudio = t.checked));
+    else if (t.matches('[data-action="speaking"]')) await manager.update((s) => void (s.settings.speaking = t.checked));
+    else if (t.matches('[data-action="ttsRate"]')) await manager.update((s) => void (s.settings.ttsRate = Number(t.value)));
+    else if (t.id === 'import-file' && t.files[0]) {
+      const file = t.files[0];
+      t.value = '';
       await doImport(file);
     }
   } catch (err) {
@@ -225,22 +338,43 @@ root.addEventListener('change', async (e) => {
   }
 });
 
+function showFatal(title, message, retry = true) {
+  root.innerHTML = `<div class="shell"><main class="card danger" style="margin:1rem">
+    <h1>${esc(title)}</h1><p>${esc(message)}</p>
+    ${retry ? '<button class="btn" onclick="location.reload()">Erneut versuchen</button>' : ''}</main></div>`;
+}
+
 async function start() {
   const backend = pickBackend();
   manager = new SaveManager({ backend, ls: pickLocalStorage(), storageApi: navigator.storage });
   try {
     await manager.load();
   } catch (err) {
-    root.innerHTML = `<div class="shell"><main class="card danger" style="margin:1rem">
-      <h1>Spielstand kann nicht geladen werden</h1>
-      <p>${esc(err.message)}</p>
-      <p>Deine Daten wurden <strong>nicht verändert</strong>. Bitte aktualisiere die App (Seite neu laden).</p></main></div>`;
+    showFatal('Spielstand kann nicht geladen werden', `${err.message} Deine Daten wurden nicht verändert. Bitte aktualisiere die App.`);
     return;
   }
-  persisted = await manager.requestPersistence();
+  try {
+    content = await loadContent();
+  } catch (err) {
+    console.error(err);
+    showFatal('Lerninhalte konnten nicht geladen werden', 'Bist du offline? Beim ersten Start wird eine Internetverbindung benötigt. Dein Fortschritt ist sicher.');
+    return;
+  }
+  [audioInfo, persisted] = await Promise.all([detectAudio().catch(() => audioInfo), manager.requestPersistence()]);
   manager.onChange(render);
-  const router = createRouter(['home', 'settings'], (name) => {
+
+  const router = createRouter(['home', 'review', 'settings', 'lesson'], (name, param) => {
+    if (name !== 'lesson' && name !== 'review') {
+      activeLesson?.destroy();
+      activeLesson = null;
+    }
     route = name;
+    if (name === 'lesson') return startLesson(param);
+    if (name === 'review') {
+      if (activeLesson) return;
+      return startReview();
+    }
+    scrollToCurrent = name === 'home';
     render();
     document.getElementById('main')?.focus({ preventScroll: true });
   });

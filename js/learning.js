@@ -71,6 +71,16 @@ export function completeLesson(draft, lesson, { score, seconds, now }) {
   return { xp, passed };
 }
 
+/** Wiederholungs-Lektion: etwas weniger XP, keine Freischaltung. */
+export function completeReview(draft, { score, seconds, now }) {
+  const xp = Math.round(5 + 5 * score);
+  draft.profile.xp += xp;
+  const day = dayStats(draft, now);
+  day.xp += xp;
+  day.seconds += seconds;
+  return { xp, passed: true };
+}
+
 export const isDone = (progress, lessonId) => progress[lessonId]?.status === 'done';
 
 /** Lernpfad ist linear: eine Lektion ist frei, wenn die vorherige abgeschlossen ist. */

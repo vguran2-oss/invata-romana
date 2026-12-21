@@ -4,7 +4,7 @@ Spielerische Web-App für Deutschsprachige: Rumänisch von A0 bis B1. Reines HTM
 
 **Live:** <https://vguran2-oss.github.io/invata-romana/>
 
-> Status: **Phase 1** (Grundgerüst + Speichersystem). Lektionen folgen in Phase 2.
+> Status: **Phase 2** – Lernengine, 7 Übungstypen, Antwortprüfung, Spaced Repetition und die Units 1–3 sind fertig. Gamification (Herzen, Münzen, Streak, Quests) folgt in Phase 3.
 
 ## Installation / lokal starten
 
@@ -29,9 +29,12 @@ Im Browser (mit echter IndexedDB): `http://localhost:8080/tests/test-runner.html
 ```
 index.html, manifest.json, sw.js
 css/      base, components, animations
-js/       app, router, ui, db, storage-backup, migrations, save-manager, export-import
-tests/    harness.js, suite.js, run-node.mjs, test-runner.html
-data/     units/ (ab Phase 2)
+js/       app, router, ui, db, storage-backup, migrations, save-manager, export-import,
+          answer-check, srs, audio, content, exercise-builder, session, learning,
+          exercises/ (choice, match, translate, tiles, listen, gap, speak), views/ (path, lesson)
+tests/    harness.js, suite.js, answer-srs-suite.js, content-suite.js, engine-suite.js,
+          e2e-bot.js, run-node.mjs, test-runner.html
+data/     units/ (unit-01 … unit-03, index.json)
 assets/   icons/ (später svg/, sounds/)
 tools/    serve.mjs
 ```
@@ -53,7 +56,48 @@ tools/    serve.mjs
 
 ## Neue Units hinzufügen
 
-Ab Phase 2: JSON-Datei in `data/units/` ablegen (Format wird in Phase 2 dokumentiert) und in `data/units/index.json` eintragen. Rumänische Texte immer mit **ș/ț (Komma)**, nicht ş/ţ (Cedille).
+1. `data/units/unit-04.json` anlegen (Vorlage: `unit-02.json`) und in `data/units/index.json` unter `units` eintragen.
+2. Dateiname auch in `sw.js` (Liste `SHELL`) ergänzen und `CACHE` hochzählen, damit die Unit offline verfügbar ist.
+3. `npm test` ausführen. Die Inhaltstests prüfen IDs, Verweise, Lückentexte, 4–6 Lektionen pro Unit und verbieten Cedillen (ş/ţ). Rumänische Texte immer mit **ș/ț (Komma)**.
+
+Format einer Unit:
+
+```jsonc
+{
+  "id": "u04", "title": "…", "emoji": "🏷️", "topic": "substantive", "goal": "Lernziel …",
+  "tip": { "title": "…", "html": "<p>Tipp-Karte der Unit</p>" },
+  "words": [ { "id": "u04-w01", "ro": "băiatul", "de": ["der Junge", "Junge"], "visual": "👦" } ],
+  "sentences": [ { "id": "u04-s01", "ro": "Băiatul citește.", "altRo": [], "de": ["Der Junge liest."] } ],
+  "lessons": [
+    { "id": "u04-l1", "title": "…", "tip": { "title": "…", "html": "…" },
+      "words": ["u04-w01"], "sentences": ["u04-s01"],
+      "gaps":  [ { "ro": "Băiat___ citește.", "de": "Der Junge liest.", "answer": ["ul"], "options": ["ul", "a", "le", "i"] } ],
+      "quiz":  [ { "q": "Frage?", "options": ["A", "B"], "answer": "A", "explain": "Warum." } ] },
+    { "id": "u04-test", "title": "Abschlusstest", "test": true }
+  ]
+}
+```
+
+- `de[0]` wird als Hauptübersetzung angezeigt, alle weiteren `de`-Einträge (und `altRo`) gelten als richtige Alternativen.
+- Aus `words` und `sentences` erzeugt `js/exercise-builder.js` automatisch Auswahl-, Zuordnungs-, Tipp-, Hör- und Baustein-Aufgaben. `gaps` und `quiz` sind handgeschrieben.
+- Wörter dürfen in Lektionen anderer Units wiederverwendet werden (z. B. `u01-w09` in Unit 2).
+
+## Lernsystem
+
+- **Antwortprüfung** (`js/answer-check.js`): Groß-/Kleinschreibung und Satzzeichen egal, mehrere richtige Antworten, fehlende Sonderzeichen („sa“ statt „să“) = „fast richtig“ mit Hinweis, kleine Tippfehler per Levenshtein. Bei Lückentexten sind Sonderzeichen Pflicht (casa ≠ casă).
+- **Spaced Repetition** (`js/srs.js`, SM-2): Jedes Wort hat eine Karte. Falsche Wörter sind nach 10 Minuten wieder fällig. Der Tab „Wiederholen“ mischt fällige und schwächste Wörter.
+- **Lektion** (`js/session.js`): falsche Aufgaben kommen nach ca. 3 Aufgaben wieder (max. 3 Versuche). Abschlusstests zählen ab 70 %.
+- **Audio** (`js/audio.js`): Web Speech API `ro-RO`. Ohne rumänische Stimme erscheint ein Hinweis, Hörübungen werden dann ausgelassen.
+
+## Ende-zu-Ende-Test im Browser
+
+Mit laufendem Server in der Browser-Konsole:
+
+```js
+const { playLesson } = await import('/tests/e2e-bot.js');
+location.hash = '#/lesson/u01-l1';
+await playLesson({ wrongFirst: true, typo: true });
+```
 
 ## Commit-Konvention
 

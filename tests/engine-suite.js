@@ -85,6 +85,17 @@ test('Builder: deterministisch mit festem Seed, verschieden mit anderem Seed', a
   assert.ok(strip(a) !== strip(c));
 });
 
+test('Builder: Ablenker kommen zuerst aus derselben Unit (kein „April“ bei „școală“)', async () => {
+  const content = await getContent();
+  for (let seed = 1; seed <= 20; seed++) {
+    const ex = buildExercises(content, content.lessonById.get('u01-l2').lesson, { rng: seededRng(seed) });
+    for (const e of ex.filter((x) => x.type === 'choice' && x.dir !== 'quiz')) {
+      const unitTexts = new Set(content.units[0].words.flatMap((w) => [w.ro, w.de[0]]));
+      assert.ok(e.options.every((o) => unitTexts.has(o)), `Ablenker außerhalb der Unit: ${e.options.join(', ')}`);
+    }
+  }
+});
+
 test('Builder: Abschlusstest mischt Typen und nutzt Wörter der ganzen Unit', async () => {
   const content = await getContent();
   const ex = buildExercises(content, { test: true, unitId: 'u03' }, { rng: seededRng(3), audio: true });

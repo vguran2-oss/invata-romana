@@ -173,6 +173,23 @@ test('Migration: alter Spielstand ohne schemaVersion behält Werte und bekommt D
   assert.equal(old.schemaVersion, undefined, 'Eingabe darf nicht verändert werden');
 });
 
+test('Migration v1 -> v2: Spielstand aus Phase 1 bleibt erhalten, neue Einstellungen kommen dazu', () => {
+  const v1 = defaultSave(5);
+  v1.schemaVersion = 1;
+  delete v1.settings.autoAudio;
+  delete v1.settings.speaking;
+  v1.profile.xp = 40;
+  v1.profile.coins = 4;
+  v1.settings.theme = 'dark';
+  const out = migrate(v1);
+  assert.equal(out.schemaVersion, SCHEMA_VERSION);
+  assert.equal(out.profile.xp, 40);
+  assert.equal(out.profile.coins, 4);
+  assert.equal(out.settings.theme, 'dark', 'bestehende Einstellung darf nicht überschrieben werden');
+  assert.equal(out.settings.autoAudio, true);
+  assert.equal(out.settings.speaking, false);
+});
+
 test('Migration: aktuelle Version bleibt unverändert und ist idempotent', () => {
   const s = defaultSave(5);
   s.profile.xp = 9;

@@ -29,25 +29,28 @@ const tokenize = (s) => s.split(/\s+/).map(stripEnd).filter(Boolean);
 let uid = 0;
 const nextId = (type) => `${type}-${++uid}`;
 
-function distractors(correctText, pool, key, n, rng) {
+/** Ablenker stufenweise: erst Wörter der Lektion, dann der Unit, dann alle anderen (je Stufe gemischt). */
+function distractors(correctText, tiers, key, n, rng) {
   const seen = new Set([lc(correctText)]);
   const out = [];
-  for (const w of shuffle(pool, rng)) {
-    const text = key(w);
-    if (!seen.has(lc(text))) {
-      seen.add(lc(text));
-      out.push(text);
+  for (const tier of tiers) {
+    for (const w of shuffle(tier, rng)) {
+      const text = key(w);
+      if (!seen.has(lc(text))) {
+        seen.add(lc(text));
+        out.push(text);
+      }
+      if (out.length === n) return out;
     }
-    if (out.length === n) break;
   }
   return out;
 }
 
-function choiceForWord(word, dir, poolWords, rng) {
+function choiceForWord(word, dir, tiers, rng) {
   const toDe = dir === 'ro-de';
   const correct = toDe ? word.de[0] : word.ro;
   const options = shuffle(
-    [correct, ...distractors(correct, poolWords, (w) => (toDe ? w.de[0] : w.ro), 3, rng)],
+    [correct, ...distractors(correct, tiers, (w) => (toDe ? w.de[0] : w.ro), 3, rng)],
     rng,
   );
   return {
@@ -205,7 +208,7 @@ export function buildExercises(content, spec, opts = {}) {
     const same = words.filter((x) => x.id !== w.id);
     const unit = [...content.words.values()].filter((x) => x.unitId === w.unitId && x.id !== w.id);
     const all = [...content.words.values()].filter((x) => x.id !== w.id);
-    return same.length >= 6 ? same : [...same, ...shuffle(unit, rng), ...shuffle(all, rng)];
+    return [same, unit, all];
   };
 
   const out = [];

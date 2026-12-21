@@ -1,21 +1,44 @@
-// Service Worker: App-Shell offline verfügbar (stale-while-revalidate).
+// Service Worker: App-Shell und Lerninhalte offline verfügbar (stale-while-revalidate).
 // Bei jeder Änderung an gecachten Dateien CACHE hochzählen. Spielstände liegen in IndexedDB und sind davon NICHT betroffen.
-const CACHE = 'invata-romana-v1';
+const CACHE = 'invata-romana-v2';
 const SHELL = [
   './',
   'index.html',
   'manifest.json',
   'css/base.css',
   'css/components.css',
+  'css/learning.css',
   'css/animations.css',
   'js/app.js',
+  'js/answer-check.js',
+  'js/audio.js',
+  'js/content.js',
   'js/db.js',
+  'js/exercise-builder.js',
   'js/export-import.js',
+  'js/learning.js',
   'js/migrations.js',
   'js/router.js',
   'js/save-manager.js',
+  'js/session.js',
+  'js/srs.js',
   'js/storage-backup.js',
   'js/ui.js',
+  'js/exercises/dom.js',
+  'js/exercises/index.js',
+  'js/exercises/choice.js',
+  'js/exercises/match.js',
+  'js/exercises/translate.js',
+  'js/exercises/tiles.js',
+  'js/exercises/listen.js',
+  'js/exercises/gap.js',
+  'js/exercises/speak.js',
+  'js/views/lesson.js',
+  'js/views/path.js',
+  'data/units/index.json',
+  'data/units/unit-01.json',
+  'data/units/unit-02.json',
+  'data/units/unit-03.json',
   'assets/icons/icon.svg',
 ];
 
@@ -45,7 +68,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => null);
       if (cached) {
-        network; // Hintergrund-Update
+        event.waitUntil(network); // Hintergrund-Update ohne Absturz bei Offline
         return cached;
       }
       return (await network) || (req.mode === 'navigate' ? cache.match('index.html') : Response.error());

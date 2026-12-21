@@ -2,7 +2,7 @@
 // Regel: Ein App-Update darf alte Spielstände NIE zurücksetzen, sondern migriert sie.
 // Neue Schema-Version = SCHEMA_VERSION erhöhen + Eintrag in MIGRATIONS ergänzen.
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -19,7 +19,7 @@ export function defaultSave(now = Date.now()) {
       hearts: 5,
       heartsUpdatedAt: now,
     },
-    settings: { sound: true, theme: 'auto', ttsRate: 0.9 },
+    settings: { sound: true, theme: 'auto', ttsRate: 0.9, autoAudio: true, speaking: false },
     progress: {}, // { "u01-l1": { status, bestScore, completedAt } }
     words: {}, // SRS-Karten pro Wort-ID
     inventory: { owned: [], equipped: {} },
@@ -48,6 +48,8 @@ export const MIGRATIONS = {
     const createdAt = save?.meta?.createdAt ?? Date.now();
     return fillDefaults(save, defaultSave(createdAt));
   },
+  // Version 2 (Phase 2): neue Einstellungen autoAudio und speaking. Vorhandene Werte bleiben unberührt.
+  2: (save) => fillDefaults(save, { settings: { autoAudio: true, speaking: false } }),
 };
 
 function migrationError(code, message) {
