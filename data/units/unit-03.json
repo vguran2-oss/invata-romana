@@ -1,0 +1,132 @@
+{
+  "id": "u03",
+  "title": "Zahlen, Uhrzeit, Datum",
+  "emoji": "🔢",
+  "topic": "zahlen",
+  "goal": "Du zählst bis 10 und bis 20, nennst Wochentage und Monate und sagst die Uhrzeit.",
+  "tip": {
+    "title": "Zahlen im Alltag",
+    "html": "<p>Zahlen brauchst du beim Einkaufen, für Termine und Uhrzeiten. Ein Tipp vorab: Die Zahl <strong>2</strong> hat zwei Formen, <em>doi</em> (männlich) und <em>două</em> (weiblich, z. B. bei Uhrzeiten).</p>"
+  },
+  "words": [
+    { "id": "u03-w01", "ro": "zero", "de": ["null"], "visual": "0" },
+    { "id": "u03-w02", "ro": "unu", "de": ["eins"], "visual": "1" },
+    { "id": "u03-w03", "ro": "doi", "de": ["zwei"], "visual": "2" },
+    { "id": "u03-w04", "ro": "trei", "de": ["drei"], "visual": "3" },
+    { "id": "u03-w05", "ro": "patru", "de": ["vier"], "visual": "4" },
+    { "id": "u03-w06", "ro": "cinci", "de": ["fünf"], "visual": "5" },
+    { "id": "u03-w07", "ro": "șase", "de": ["sechs"], "visual": "6" },
+    { "id": "u03-w08", "ro": "șapte", "de": ["sieben"], "visual": "7" },
+    { "id": "u03-w09", "ro": "opt", "de": ["acht"], "visual": "8" },
+    { "id": "u03-w10", "ro": "nouă", "de": ["neun"], "visual": "9" },
+    { "id": "u03-w11", "ro": "zece", "de": ["zehn"], "visual": "10" },
+    { "id": "u03-w12", "ro": "douăzeci", "de": ["zwanzig"], "visual": "20" },
+    { "id": "u03-w13", "ro": "luni", "de": ["Montag"], "visual": "1️⃣" },
+    { "id": "u03-w14", "ro": "marți", "de": ["Dienstag"], "visual": "2️⃣" },
+    { "id": "u03-w15", "ro": "miercuri", "de": ["Mittwoch"], "visual": "3️⃣" },
+    { "id": "u03-w16", "ro": "joi", "de": ["Donnerstag"], "visual": "4️⃣" },
+    { "id": "u03-w17", "ro": "vineri", "de": ["Freitag"], "visual": "5️⃣" },
+    { "id": "u03-w18", "ro": "sâmbătă", "de": ["Samstag", "Sonnabend"], "visual": "🎉" },
+    { "id": "u03-w19", "ro": "duminică", "de": ["Sonntag"], "visual": "🛌" },
+    { "id": "u03-w20", "ro": "ianuarie", "de": ["Januar"], "visual": "❄️" },
+    { "id": "u03-w21", "ro": "februarie", "de": ["Februar"], "visual": "💘" },
+    { "id": "u03-w22", "ro": "martie", "de": ["März"], "visual": "🌷" },
+    { "id": "u03-w23", "ro": "aprilie", "de": ["April"], "visual": "🌦️" },
+    { "id": "u03-w24", "ro": "mai", "de": ["Mai"], "visual": "🌸" },
+    { "id": "u03-w25", "ro": "iunie", "de": ["Juni"], "visual": "☀️" },
+    { "id": "u03-w26", "ro": "iulie", "de": ["Juli"], "visual": "🏖️" },
+    { "id": "u03-w27", "ro": "august", "de": ["August"], "visual": "🍉" },
+    { "id": "u03-w28", "ro": "septembrie", "de": ["September"], "visual": "🍇" },
+    { "id": "u03-w29", "ro": "octombrie", "de": ["Oktober"], "visual": "🍂" },
+    { "id": "u03-w30", "ro": "noiembrie", "de": ["November"], "visual": "🌫️" },
+    { "id": "u03-w31", "ro": "decembrie", "de": ["Dezember"], "visual": "🎄" },
+    { "id": "u03-w32", "ro": "oră", "de": ["Stunde", "Uhr"], "visual": "🕐" },
+    { "id": "u03-w33", "ro": "jumătate", "de": ["Hälfte", "halb"], "visual": "½" },
+    { "id": "u03-w34", "ro": "sfert", "de": ["Viertel"], "visual": "¼" },
+    { "id": "u03-w35", "ro": "astăzi", "de": ["heute"], "visual": "📅" },
+    { "id": "u03-w36", "ro": "mâine", "de": ["morgen"], "visual": "➡️" },
+    { "id": "u03-w37", "ro": "două", "de": ["zwei (weiblich)", "zwei"], "visual": "2" }
+  ],
+  "sentences": [
+    { "id": "u03-s01", "ro": "Ce zi este astăzi?", "de": ["Welcher Tag ist heute?", "Was für ein Tag ist heute?"] },
+    { "id": "u03-s02", "ro": "Astăzi este luni.", "de": ["Heute ist Montag."] },
+    { "id": "u03-s03", "ro": "Mâine este marți.", "de": ["Morgen ist Dienstag."] },
+    { "id": "u03-s04", "ro": "Cât este ceasul?", "altRo": ["Ce oră este?"], "de": ["Wie spät ist es?", "Wie viel Uhr ist es?"] },
+    { "id": "u03-s05", "ro": "Este ora trei.", "de": ["Es ist drei Uhr."] },
+    { "id": "u03-s06", "ro": "Este ora două.", "de": ["Es ist zwei Uhr."] },
+    { "id": "u03-s07", "ro": "Este ora cinci și jumătate.", "de": ["Es ist halb sechs.", "Es ist fünf Uhr dreißig."] },
+    { "id": "u03-s08", "ro": "Este ora șapte și un sfert.", "de": ["Es ist Viertel nach sieben.", "Es ist sieben Uhr fünfzehn."] },
+    { "id": "u03-s09", "ro": "Este ora opt fără un sfert.", "de": ["Es ist Viertel vor acht.", "Es ist sieben Uhr fünfundvierzig."] },
+    { "id": "u03-s10", "ro": "Este ora zece fix.", "de": ["Es ist genau zehn Uhr.", "Es ist punkt zehn Uhr."] }
+  ],
+  "lessons": [
+    {
+      "id": "u03-l1",
+      "title": "Zahlen 0 bis 5",
+      "tip": {
+        "title": "Zählen beginnen",
+        "html": "<p>0–5: <em>zero, unu, doi, trei, patru, cinci</em>. Beim Zählen sagst du <em>unu</em>, vor einem Nomen aber <em>un</em> (männlich) oder <em>o</em> (weiblich), das ist zugleich der unbestimmte Artikel.</p>"
+      },
+      "words": ["u03-w01", "u03-w02", "u03-w03", "u03-w04", "u03-w05", "u03-w06"]
+    },
+    {
+      "id": "u03-l2",
+      "title": "Zahlen 6 bis 10 und 20",
+      "tip": {
+        "title": "Die höheren Zahlen",
+        "html": "<p>Achte auf <strong>ș</strong> in <em>șase</em> und <em>șapte</em> (sch-Laut) und auf <strong>ă</strong> in <em>nouă</em>. <em>douăzeci</em> (20) enthält <em>două</em> + <em>zeci</em> („Zehner“), nach demselben Muster: <em>treizeci</em> = 30.</p>"
+      },
+      "words": ["u03-w07", "u03-w08", "u03-w09", "u03-w10", "u03-w11", "u03-w12"]
+    },
+    {
+      "id": "u03-l3",
+      "title": "Wochentage",
+      "tip": {
+        "title": "Die Woche",
+        "html": "<p>Die Wochentage werden kleingeschrieben: <em>luni, marți, miercuri, joi, vineri, sâmbătă, duminică</em>. Die Woche beginnt in Rumänien am Montag. Lerntipp: <em>luni</em> hängt mit <em>luna</em> (Mond) zusammen, genau wie „Montag“ mit „Mond“.</p>"
+      },
+      "words": ["u03-w13", "u03-w14", "u03-w15", "u03-w16", "u03-w17", "u03-w18", "u03-w19"],
+      "quiz": [
+        { "q": "Welcher Tag ist „sâmbătă“?", "options": ["Samstag", "Sonntag", "Freitag", "Mittwoch"], "answer": "Samstag", "explain": "sâmbătă = Samstag, duminică = Sonntag." }
+      ]
+    },
+    {
+      "id": "u03-l4",
+      "title": "Monate: Januar bis Juni",
+      "tip": {
+        "title": "Die Monate (1)",
+        "html": "<p>Die Monatsnamen ähneln den deutschen: <em>ianuarie, februarie, martie, aprilie, mai, iunie</em>. Sie werden kleingeschrieben. Aussprache: <em>iunie</em> beginnt mit einem „j“-Laut („junie“).</p>"
+      },
+      "words": ["u03-w20", "u03-w21", "u03-w22", "u03-w23", "u03-w24", "u03-w25"],
+      "gaps": [
+        { "ro": "După ianuarie vine ___.", "de": "Nach Januar kommt Februar.", "answer": ["februarie"], "options": ["februarie", "martie", "mai", "iunie"] }
+      ]
+    },
+    {
+      "id": "u03-l5",
+      "title": "Monate: Juli bis Dezember",
+      "tip": {
+        "title": "Die Monate (2)",
+        "html": "<p><em>iulie, august, septembrie, octombrie, noiembrie, decembrie</em>. Die Endung <strong>-ie</strong> ist typisch und wird in <em>einer</em> Silbe gesprochen (<em>sep-TEM-brie</em>). Für den Spaß: Die Namen <em>septembrie</em> bis <em>decembrie</em> bedeuten ursprünglich „7.“ bis „10. Monat“, wie im Deutschen „Dezember“.</p>"
+      },
+      "words": ["u03-w26", "u03-w27", "u03-w28", "u03-w29", "u03-w30", "u03-w31"],
+      "gaps": [
+        { "ro": "După noiembrie vine ___.", "de": "Nach November kommt Dezember.", "answer": ["decembrie"], "options": ["decembrie", "octombrie", "august", "iulie"] }
+      ]
+    },
+    {
+      "id": "u03-l6",
+      "title": "Uhrzeit und Datum",
+      "tip": {
+        "title": "Wie spät ist es?",
+        "html": "<p>Frage: <strong>Cât este ceasul?</strong> oder <strong>Ce oră este?</strong><br>Antwort: <strong>Este ora</strong> + Zahl. Für 2 Uhr nimmst du die weibliche Form: <em>ora două</em>.</p><ul><li><em>și jumătate</em> = „halb“ (Achtung, rumänisch: 5:30 = <em>cinci și jumătate</em>, deutsch „halb sechs“)</li><li><em>și un sfert</em> = Viertel nach, <em>fără un sfert</em> = Viertel vor</li></ul>"
+      },
+      "words": ["u03-w32", "u03-w33", "u03-w34", "u03-w35", "u03-w36", "u03-w37"],
+      "sentences": ["u03-s01", "u03-s02", "u03-s03", "u03-s04", "u03-s05", "u03-s06", "u03-s07", "u03-s08", "u03-s09", "u03-s10"],
+      "gaps": [
+        { "ro": "Este ora ___ și un sfert.", "de": "Es ist Viertel nach sieben.", "answer": ["șapte"], "options": ["șapte", "șase", "opt", "nouă"] }
+      ]
+    },
+    { "id": "u03-test", "title": "Abschlusstest: Zahlen und Zeit", "test": true }
+  ]
+}

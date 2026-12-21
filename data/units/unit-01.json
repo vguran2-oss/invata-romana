@@ -1,0 +1,92 @@
+{
+  "id": "u01",
+  "title": "Aussprache und Alphabet",
+  "emoji": "🔤",
+  "topic": "aussprache",
+  "goal": "Du sprichst die Sonderlaute ă, â/î, ș, ț sowie c/g vor e/i sicher aus und erkennst sie beim Hören.",
+  "tip": {
+    "title": "Rumänisch wird so gesprochen, wie es geschrieben wird",
+    "html": "<p>Das Rumänische ist sehr lautgetreu: Jeder Buchstabe hat (fast) immer denselben Laut. Fünf Sonderzeichen sind neu: <strong>ă, â, î, ș, ț</strong>. Wichtig: <strong>ș</strong> und <strong>ț</strong> haben ein <em>Komma</em> unter dem Buchstaben (nicht eine Cedille).</p>"
+  },
+  "words": [
+    { "id": "u01-w01", "ro": "mamă", "de": ["Mama", "Mutter"], "visual": "👩" },
+    { "id": "u01-w02", "ro": "casă", "de": ["Haus"], "visual": "🏠" },
+    { "id": "u01-w03", "ro": "pâine", "de": ["Brot"], "visual": "🍞" },
+    { "id": "u01-w04", "ro": "câine", "de": ["Hund"], "visual": "🐶" },
+    { "id": "u01-w05", "ro": "mână", "de": ["Hand"], "visual": "✋" },
+    { "id": "u01-w06", "ro": "în", "de": ["in"], "visual": "📥" },
+    { "id": "u01-w07", "ro": "școală", "de": ["Schule"], "visual": "🏫" },
+    { "id": "u01-w08", "ro": "țară", "de": ["Land"], "visual": "🌍" },
+    { "id": "u01-w09", "ro": "mulțumesc", "de": ["danke", "ich danke"], "visual": "🙏" },
+    { "id": "u01-w10", "ro": "puțin", "de": ["wenig", "ein bisschen"], "visual": "🤏" },
+    { "id": "u01-w11", "ro": "viață", "de": ["Leben"], "visual": "🌱" },
+    { "id": "u01-w12", "ro": "șoarece", "de": ["Maus"], "visual": "🐭" },
+    { "id": "u01-w13", "ro": "cine", "de": ["wer"], "visual": "❓" },
+    { "id": "u01-w14", "ro": "ceai", "de": ["Tee"], "visual": "🍵" },
+    { "id": "u01-w15", "ro": "cafea", "de": ["Kaffee"], "visual": "☕" },
+    { "id": "u01-w16", "ro": "geantă", "de": ["Tasche"], "visual": "👜" },
+    { "id": "u01-w17", "ro": "cheie", "de": ["Schlüssel"], "visual": "🔑" },
+    { "id": "u01-w18", "ro": "ghete", "de": ["Stiefel"], "visual": "🥾" },
+    { "id": "u01-w19", "ro": "apă", "de": ["Wasser"], "visual": "💧" },
+    { "id": "u01-w20", "ro": "lapte", "de": ["Milch"], "visual": "🥛" },
+    { "id": "u01-w21", "ro": "carte", "de": ["Buch"], "visual": "📖" },
+    { "id": "u01-w22", "ro": "băiat", "de": ["Junge"], "visual": "👦" },
+    { "id": "u01-w23", "ro": "oameni", "de": ["Menschen", "Leute"], "visual": "👥" },
+    { "id": "u01-w24", "ro": "seară", "de": ["Abend"], "visual": "🌆" }
+  ],
+  "sentences": [],
+  "lessons": [
+    {
+      "id": "u01-l1",
+      "title": "ă, â und î",
+      "tip": {
+        "title": "Die Vokale ă, â, î",
+        "html": "<ul><li><strong>ă</strong> klingt wie das unbetonte „e“ in „Gabe“.</li><li><strong>â</strong> und <strong>î</strong> sind derselbe Laut, den es im Deutschen nicht gibt: ein dumpfes „i“ mit zurückgezogener Zunge und entspannten Lippen.</li><li><strong>î</strong> steht am Wortanfang und Wortende (<em>în</em>), <strong>â</strong> in der Wortmitte (<em>pâine</em>).</li></ul>"
+      },
+      "words": ["u01-w01", "u01-w02", "u01-w03", "u01-w04", "u01-w05", "u01-w06"],
+      "quiz": [
+        { "q": "Wie klingt „ă“ ungefähr?", "options": ["wie das e in „Gabe“", "wie ein langes „a“", "wie „ä“ in „Bär“", "wie „o“"], "answer": "wie das e in „Gabe“", "explain": "ă ist ein kurzer, dumpfer e-Laut (Schwa)." },
+        { "q": "Welcher Buchstabe steht mitten im Wort, z. B. in „pâine“?", "options": ["â", "î"], "answer": "â", "explain": "In der Wortmitte schreibt man â, am Anfang und Ende î." }
+      ]
+    },
+    {
+      "id": "u01-l2",
+      "title": "ș und ț",
+      "tip": {
+        "title": "Die Zischlaute ș und ț",
+        "html": "<ul><li><strong>ș</strong> = „sch“ wie in „Schule“ (<em>școală</em>).</li><li><strong>ț</strong> = „ts“ wie in „Zeit“ (<em>țară</em>).</li><li>Beide haben ein <em>Komma</em> unter dem Buchstaben. Ohne Komma wäre es ein ganz normales s bzw. t.</li></ul>"
+      },
+      "words": ["u01-w07", "u01-w08", "u01-w09", "u01-w10", "u01-w11", "u01-w12"],
+      "quiz": [
+        { "q": "Wie spricht man „ș“ aus?", "options": ["sch", "s", "ts", "z"], "answer": "sch", "explain": "ș klingt wie „sch“ in „Schule“." },
+        { "q": "Wie spricht man „ț“ aus?", "options": ["ts", "sch", "t", "tsch"], "answer": "ts", "explain": "ț klingt wie das „z“ in „Zeit“." }
+      ]
+    },
+    {
+      "id": "u01-l3",
+      "title": "c und g vor e und i",
+      "tip": {
+        "title": "Weiche und harte Laute",
+        "html": "<ul><li><strong>ce, ci</strong> = „tsch“ (<em>ceai</em> ≈ „tschai“, <em>cine</em> ≈ „tschine“).</li><li><strong>ge, gi</strong> = „dsch“ wie in „Dschungel“ (<em>geantă</em>).</li><li><strong>che, chi</strong> = „ke, ki“ (<em>cheie</em>) und <strong>ghe, ghi</strong> = „ge, gi“ (<em>ghete</em>): das h macht den Laut wieder hart.</li><li>Vor a, o, u sind c und g hart: <em>cafea</em> = „kafea“.</li></ul>"
+      },
+      "words": ["u01-w13", "u01-w14", "u01-w15", "u01-w16", "u01-w17", "u01-w18"],
+      "quiz": [
+        { "q": "Wie spricht man das „c“ in „ceai“ aus?", "options": ["tsch", "k", "s", "ts"], "answer": "tsch", "explain": "Vor e und i wird c zu „tsch“." },
+        { "q": "Wie spricht man „ch“ in „cheie“ aus?", "options": ["k", "sch", "ch wie in „ich“", "tsch"], "answer": "k", "explain": "che und chi werden „ke“ und „ki“ gesprochen." }
+      ]
+    },
+    {
+      "id": "u01-l4",
+      "title": "Betonung und Diphthonge",
+      "tip": {
+        "title": "Betonung",
+        "html": "<p>Die Betonung wird im Rumänischen <strong>nicht geschrieben</strong> und ist frei. Sie liegt oft auf der vorletzten Silbe (<em>CAR-te</em>), aber es gibt viele Ausnahmen. Am besten lernst du jedes Wort mit Audio. Gruppen wie <strong>oa</strong> (<em>oameni</em>) und <strong>ea</strong> (<em>seară</em>) werden in <em>einer</em> Silbe gesprochen.</p>"
+      },
+      "words": ["u01-w19", "u01-w20", "u01-w21", "u01-w22", "u01-w23", "u01-w24"],
+      "quiz": [
+        { "q": "Wie ist die Betonung im Rumänischen geregelt?", "options": ["Sie wird nicht geschrieben und ist frei", "Immer auf der ersten Silbe", "Immer auf der letzten Silbe", "Immer auf der vorletzten Silbe"], "answer": "Sie wird nicht geschrieben und ist frei", "explain": "Oft vorletzte Silbe, aber mit vielen Ausnahmen. Deshalb: Audio nutzen." }
+      ]
+    },
+    { "id": "u01-test", "title": "Abschlusstest: Aussprache", "test": true }
+  ]
+}

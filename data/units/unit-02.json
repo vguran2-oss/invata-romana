@@ -1,0 +1,123 @@
+{
+  "id": "u02",
+  "title": "Begrüßung und Vorstellen",
+  "emoji": "👋",
+  "topic": "begruessung",
+  "goal": "Du begrüßt Menschen, stellst dich vor, fragst nach dem Namen und wählst zwischen tu und dumneavoastră.",
+  "tip": {
+    "title": "Höflich sein",
+    "html": "<p>Rumänen begrüßen sich gern und freundlich. Je nach Tageszeit sagst du <em>Bună dimineața</em>, <em>Bună ziua</em> oder <em>Bună seara</em>. Unter Freunden reicht <em>Salut</em>.</p>"
+  },
+  "words": [
+    { "id": "u02-w01", "ro": "salut", "de": ["Hallo", "Hi"], "visual": "👋" },
+    { "id": "u02-w02", "ro": "bună ziua", "de": ["Guten Tag"], "visual": "☀️" },
+    { "id": "u02-w03", "ro": "bună dimineața", "de": ["Guten Morgen"], "visual": "🌅" },
+    { "id": "u02-w04", "ro": "bună seara", "de": ["Guten Abend"], "visual": "🌆" },
+    { "id": "u02-w05", "ro": "noapte bună", "de": ["Gute Nacht"], "visual": "🌙" },
+    { "id": "u02-w06", "ro": "la revedere", "de": ["Auf Wiedersehen", "Tschüss"], "visual": "🙋" },
+    { "id": "u02-w07", "ro": "vă rog", "de": ["bitte (förmlich)", "bitte"], "visual": "🙂" },
+    { "id": "u02-w08", "ro": "te rog", "de": ["bitte (du)", "bitte"], "visual": "😊" },
+    { "id": "u02-w09", "ro": "cu plăcere", "de": ["gern geschehen", "gerne"], "visual": "😄" },
+    { "id": "u02-w10", "ro": "scuzați-mă", "de": ["Entschuldigung (förmlich)", "Entschuldigen Sie", "Entschuldigung"], "visual": "🙇" },
+    { "id": "u02-w11", "ro": "îmi pare rău", "de": ["es tut mir leid", "tut mir leid"], "visual": "😔" },
+    { "id": "u02-w12", "ro": "eu", "de": ["ich"], "visual": "🙋" },
+    { "id": "u02-w13", "ro": "tu", "de": ["du"], "visual": "👉" },
+    { "id": "u02-w14", "ro": "da", "de": ["ja"], "visual": "✅" },
+    { "id": "u02-w15", "ro": "nu", "de": ["nein", "nicht"], "visual": "❌" },
+    { "id": "u02-w16", "ro": "domn", "de": ["Herr"], "visual": "🧔" },
+    { "id": "u02-w17", "ro": "doamnă", "de": ["Frau", "Dame"], "visual": "👩" },
+    { "id": "u02-w18", "ro": "dumneavoastră", "de": ["Sie", "Sie (förmlich)"], "visual": "🎩" },
+    { "id": "u02-w19", "ro": "bine", "de": ["gut"], "visual": "👍" },
+    { "id": "u02-w20", "ro": "așa și așa", "de": ["so lala", "geht so"], "visual": "😐" },
+    { "id": "u02-w21", "ro": "încântat", "de": ["erfreut", "freut mich"], "visual": "🤝" },
+    { "id": "u02-w22", "ro": "Germania", "de": ["Deutschland"], "visual": "🇩🇪" },
+    { "id": "u02-w23", "ro": "Austria", "de": ["Österreich"], "visual": "🇦🇹" },
+    { "id": "u02-w24", "ro": "germană", "de": ["Deutsch", "Deutsch (Sprache)"], "visual": "🗣️" },
+    { "id": "u02-w25", "ro": "română", "de": ["Rumänisch", "Rumänisch (Sprache)"], "visual": "🇷🇴" },
+    { "id": "u02-w26", "ro": "înțeleg", "de": ["ich verstehe", "verstehe"], "visual": "💡" }
+  ],
+  "sentences": [
+    { "id": "u02-s01", "ro": "Mă numesc Ana.", "altRo": ["Mă cheamă Ana."], "de": ["Ich heiße Ana.", "Mein Name ist Ana."] },
+    { "id": "u02-s02", "ro": "Cum te cheamă?", "altRo": ["Cum te numești?"], "de": ["Wie heißt du?"] },
+    { "id": "u02-s03", "ro": "Mă cheamă Mihai.", "altRo": ["Mă numesc Mihai."], "de": ["Ich heiße Mihai.", "Mein Name ist Mihai."] },
+    { "id": "u02-s04", "ro": "Ce mai faci?", "de": ["Wie geht es dir?", "Wie geht's?"] },
+    { "id": "u02-s05", "ro": "Ce mai faceți?", "de": ["Wie geht es Ihnen?"] },
+    { "id": "u02-s06", "ro": "Bine, mulțumesc.", "de": ["Gut, danke."] },
+    { "id": "u02-s07", "ro": "Și tu?", "de": ["Und du?"] },
+    { "id": "u02-s08", "ro": "Cum vă numiți?", "de": ["Wie heißen Sie?"] },
+    { "id": "u02-s09", "ro": "Sunt din Germania.", "de": ["Ich bin aus Deutschland.", "Ich komme aus Deutschland."] },
+    { "id": "u02-s10", "ro": "Sunt din Austria.", "de": ["Ich bin aus Österreich.", "Ich komme aus Österreich."] },
+    { "id": "u02-s11", "ro": "Vorbesc puțin românește.", "de": ["Ich spreche ein wenig Rumänisch.", "Ich spreche ein bisschen Rumänisch.", "Ich spreche etwas Rumänisch."] },
+    { "id": "u02-s12", "ro": "Nu înțeleg.", "de": ["Ich verstehe nicht."] },
+    { "id": "u02-s13", "ro": "Puteți repeta, vă rog?", "de": ["Können Sie das bitte wiederholen?", "Können Sie bitte wiederholen?", "Könnten Sie das bitte wiederholen?"] },
+    { "id": "u02-s14", "ro": "Vorbiți germană?", "de": ["Sprechen Sie Deutsch?"] }
+  ],
+  "lessons": [
+    {
+      "id": "u02-l1",
+      "title": "Begrüßungen",
+      "tip": {
+        "title": "Tageszeiten-Gruß",
+        "html": "<p><em>Bună dimineața</em> sagst du am Morgen, <em>Bună ziua</em> tagsüber, <em>Bună seara</em> ab dem späten Nachmittag. <em>Salut</em> und <em>pa</em> sind für Freunde. Beachte: <strong>ț</strong> in „dimineața“ ist ein „ts“.</p>"
+      },
+      "words": ["u02-w01", "u02-w02", "u02-w03", "u02-w04", "u02-w05", "u02-w06"],
+      "quiz": [
+        { "q": "Du triffst abends Freunde. Was sagst du?", "options": ["Bună seara!", "Bună dimineața!", "La revedere!", "Scuzați-mă!"], "answer": "Bună seara!", "explain": "Bună seara = Guten Abend." }
+      ]
+    },
+    {
+      "id": "u02-l2",
+      "title": "Höflichkeit",
+      "tip": {
+        "title": "Bitte und Danke",
+        "html": "<p><em>Mulțumesc</em> (danke) und <em>cu plăcere</em> (gern geschehen) brauchst du ständig. „Bitte“ gibt es zweimal: <strong>te rog</strong> (zu Freunden, du) und <strong>vă rog</strong> (förmlich, Sie).</p>"
+      },
+      "words": ["u01-w09", "u02-w07", "u02-w08", "u02-w09", "u02-w10", "u02-w11"],
+      "gaps": [
+        { "ro": "___ rog.", "de": "Bitte (förmlich).", "answer": ["Vă"], "options": ["Vă", "Te", "Mă", "Se"] }
+      ]
+    },
+    {
+      "id": "u02-l3",
+      "title": "Sich vorstellen",
+      "tip": {
+        "title": "Name sagen und fragen",
+        "html": "<p>Zwei gleichwertige Wege: <strong>Mă numesc Ana</strong> oder <strong>Mă cheamă Ana</strong> (wörtlich: „Mich ruft man Ana“). Die Frage lautet <strong>Cum te cheamă?</strong> (du) oder <strong>Cum te numești?</strong>.</p>"
+      },
+      "words": ["u02-w12", "u02-w13", "u02-w14", "u02-w15", "u02-w16", "u02-w17"],
+      "sentences": ["u02-s01", "u02-s02", "u02-s03"],
+      "gaps": [
+        { "ro": "Mă ___ Ana.", "de": "Ich heiße Ana.", "answer": ["numesc", "cheamă"], "options": ["numesc", "cheamă", "sunt", "faci"] },
+        { "ro": "Cum ___ cheamă?", "de": "Wie heißt du?", "answer": ["te"], "options": ["te", "vă", "mă", "se"] }
+      ]
+    },
+    {
+      "id": "u02-l4",
+      "title": "tu oder dumneavoastră?",
+      "tip": {
+        "title": "Du oder Sie",
+        "html": "<p>Wie im Deutschen gibt es eine Du- und eine Sie-Form. <strong>tu</strong> = Freunde, Familie, Kinder. <strong>dumneavoastră</strong> = Fremde, Ältere, Behörden. Die Höflichkeitsform nutzt die 2. Person Plural:</p><ul><li>Ce mai <strong>faci</strong>? → Ce mai <strong>faceți</strong>?</li><li>Cum <strong>te</strong> cheamă? → Cum <strong>vă</strong> numiți?</li></ul>"
+      },
+      "words": ["u02-w18", "u02-w19", "u02-w20", "u02-w21"],
+      "sentences": ["u02-s04", "u02-s05", "u02-s06", "u02-s07", "u02-s08"],
+      "gaps": [
+        { "ro": "Ce mai ___?", "de": "Wie geht es dir?", "answer": ["faci"], "options": ["faci", "faceți", "fac", "face"] },
+        { "ro": "Ce mai ___?", "de": "Wie geht es Ihnen?", "answer": ["faceți"], "options": ["faci", "faceți", "fac", "face"] }
+      ]
+    },
+    {
+      "id": "u02-l5",
+      "title": "Ein kleines Gespräch",
+      "tip": {
+        "title": "Herkunft und Sprache",
+        "html": "<p><strong>Sunt din Germania</strong> = Ich bin aus Deutschland. Mit <em>Nu înțeleg</em> und <em>Puteți repeta, vă rog?</em> rettest du jedes Gespräch. Mit <em>Vorbesc puțin românește</em> zeigst du deinen guten Willen.</p>"
+      },
+      "words": ["u02-w22", "u02-w23", "u02-w24", "u02-w25", "u02-w26"],
+      "sentences": ["u02-s09", "u02-s10", "u02-s11", "u02-s12", "u02-s13", "u02-s14"],
+      "gaps": [
+        { "ro": "Sunt ___ Germania.", "de": "Ich bin aus Deutschland.", "answer": ["din"], "options": ["din", "în", "la", "cu"] }
+      ]
+    },
+    { "id": "u02-test", "title": "Abschlusstest: Begrüßung", "test": true }
+  ]
+}
