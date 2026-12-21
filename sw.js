@@ -1,6 +1,6 @@
 // Service Worker: App-Shell und Lerninhalte offline verfügbar (stale-while-revalidate).
 // Bei jeder Änderung an gecachten Dateien CACHE hochzählen. Spielstände liegen in IndexedDB und sind davon NICHT betroffen.
-const CACHE = 'invata-romana-v2';
+const CACHE = 'invata-romana-v3';
 const SHELL = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const SHELL = [
   'css/base.css',
   'css/components.css',
   'css/learning.css',
+  'css/gamification.css',
   'css/animations.css',
   'js/app.js',
   'js/answer-check.js',
@@ -35,6 +36,20 @@ const SHELL = [
   'js/exercises/speak.js',
   'js/views/lesson.js',
   'js/views/path.js',
+  'js/gamification/achievements.js',
+  'js/gamification/coins.js',
+  'js/gamification/confetti.js',
+  'js/gamification/data.js',
+  'js/gamification/engine.js',
+  'js/gamification/hearts.js',
+  'js/gamification/levels.js',
+  'js/gamification/quests.js',
+  'js/gamification/shop.js',
+  'js/gamification/sounds.js',
+  'js/gamification/streak.js',
+  'data/achievements.json',
+  'data/quests.json',
+  'data/shop.json',
   'data/units/index.json',
   'data/units/unit-01.json',
   'data/units/unit-02.json',

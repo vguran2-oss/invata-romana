@@ -4,7 +4,17 @@ Spielerische Web-App für Deutschsprachige: Rumänisch von A0 bis B1. Reines HTM
 
 **Live:** <https://vguran2-oss.github.io/invata-romana/>
 
-> Status: **Phase 2** – Lernengine, 7 Übungstypen, Antwortprüfung, Spaced Repetition und die Units 1–3 sind fertig. Gamification (Herzen, Münzen, Streak, Quests) folgt in Phase 3.
+> Status: **Phase 3** – Lernengine, 7 Übungstypen, Spaced Repetition, Units 1–3 und die Gamification (XP/Level, Lei, Streak, Herzen, Quests, Erfolge, Shop) sind fertig. Avatar-Editor und Outfits folgen in Phase 4.
+
+## Spielmechanik
+
+- **XP und Level**: Level n beginnt bei 50·n·(n−1) XP (100, 300, 600, 1000 …). Level-Up: Feier mit Konfetti und +10 Lei.
+- **Lei 🪙**: Lektion +5, fehlerfrei +5, bestandener Test +10, Übungsrunde +3, Streak-Meilensteine (7/14/30 Tage), Quests und Erfolge.
+- **Herzen ❤️**: 5 Stück. Jede falsche Antwort in einer Lektion kostet eins. Zurück bekommst du sie durch Zeit (alle 30 Min.), eine Übungsrunde (ab 60 %, Fehler kosten dort nichts) oder im Shop. Ohne Herzen startet keine neue Lektion.
+- **Streak 🔥**: Tage in Folge mit mindestens einer Lektion/Übungsrunde. Ein Streak-Freeze (Shop, max. 2) überbrückt automatisch einen verpassten Tag.
+- **Tagesquests 🎯**: 3 pro Tag (deterministisch gewählt), Belohnung sofort; alle 3 geschafft = +20 Lei Bonus.
+- **Erfolge 🏆**: 29 Badges, definiert in `data/achievements.json`. Neue Erfolge: Eintrag mit `metric` und `target` ergänzen (Metriken siehe `js/gamification/achievements.js`).
+- **Sounds**: per Web Audio erzeugt, in den Einstellungen abschaltbar. Konfetti respektiert `prefers-reduced-motion`.
 
 ## Installation / lokal starten
 
@@ -31,10 +41,11 @@ index.html, manifest.json, sw.js
 css/      base, components, animations
 js/       app, router, ui, db, storage-backup, migrations, save-manager, export-import,
           answer-check, srs, audio, content, exercise-builder, session, learning,
-          exercises/ (choice, match, translate, tiles, listen, gap, speak), views/ (path, lesson)
+          exercises/ (choice, match, translate, tiles, listen, gap, speak), views/ (path, lesson),
+          gamification/ (levels, hearts, streak, quests, achievements, coins, shop, engine, data, sounds, confetti)
 tests/    harness.js, suite.js, answer-srs-suite.js, content-suite.js, engine-suite.js,
-          e2e-bot.js, run-node.mjs, test-runner.html
-data/     units/ (unit-01 … unit-03, index.json)
+          game-suite.js, e2e-bot.js, run-node.mjs, test-runner.html
+data/     units/ (unit-01 … unit-03, index.json), achievements.json, quests.json, shop.json
 assets/   icons/ (später svg/, sounds/)
 tools/    serve.mjs
 ```

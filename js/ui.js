@@ -31,13 +31,38 @@ export function infoDialog({ title, text }) {
   return confirmDialog({ title, text, okLabel: 'OK', cancelLabel: 'Schließen' });
 }
 
-export function toast(message) {
+/** Meldung oben am Bildschirm; mehrere gleichzeitig stapeln sich. */
+export function toast(message, { ms = 3200 } = {}) {
   const el = document.createElement('div');
   el.className = 'toast pop';
   el.setAttribute('role', 'status');
   el.textContent = message;
+  el.style.setProperty('--n', document.querySelectorAll('.toast').length);
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 3200);
+  setTimeout(() => el.remove(), ms);
+}
+
+/** Feier-Dialog (Level-Up o. Ä.) mit Maskottchen. Gibt ein Promise zurück, das beim Schließen endet. */
+export function celebrateDialog({ title, html, mood = 'cheer', button = 'Weiter' }) {
+  const dlg = document.getElementById('dialog');
+  return new Promise((resolve) => {
+    dlg.innerHTML = `
+      <div class="celebrate">
+        <div class="tip-mascot">${mascotSVG(mood)}</div>
+        <h2 id="dialog-title">${esc(title)}</h2>
+        <div>${html}</div>
+        <div class="dialog-actions"><button class="btn" data-v="1">${esc(button)}</button></div>
+      </div>`;
+    const done = () => {
+      dlg.removeEventListener('close', done);
+      if (dlg.open) dlg.close();
+      resolve();
+    };
+    dlg.addEventListener('close', done);
+    dlg.querySelector('button').addEventListener('click', done);
+    dlg.showModal();
+    dlg.querySelector('button').focus();
+  });
 }
 
 export function downloadFile(filename, text, type = 'application/json') {
@@ -58,10 +83,12 @@ export function formatDate(ts) {
 
 /** Brădut, das Maskottchen (Phase 4 macht daraus den geschichteten Avatar). */
 export function mascotSVG(mood = 'happy') {
-  const mouth =
-    mood === 'sad'
-      ? '<path d="M96 134 Q110 120 124 134" fill="none" stroke="#2b1b12" stroke-width="5" stroke-linecap="round"/>'
-      : '<path d="M94 128 Q110 146 126 128" fill="none" stroke="#2b1b12" stroke-width="5" stroke-linecap="round"/>';
+  const mouths = {
+    sad: '<path d="M96 134 Q110 120 124 134" fill="none" stroke="#2b1b12" stroke-width="5" stroke-linecap="round"/><ellipse cx="78" cy="122" rx="4" ry="8" fill="#7ec8ff"/>',
+    cheer: '<path d="M92 128 Q110 158 128 128 Z" fill="#7a1f1f" stroke="#2b1b12" stroke-width="4" stroke-linejoin="round"/><text x="16" y="48" font-size="26">✨</text><text x="178" y="60" font-size="22">✨</text><text x="168" y="196" font-size="20">⭐</text>',
+    happy: '<path d="M94 128 Q110 146 126 128" fill="none" stroke="#2b1b12" stroke-width="5" stroke-linecap="round"/>',
+  };
+  const mouth = mouths[mood] ?? mouths.happy;
   return `<svg viewBox="0 0 220 220" role="img" aria-label="Brădut, der Karpatenbär">
     <circle cx="62" cy="62" r="30" fill="#8a5a36"/><circle cx="158" cy="62" r="30" fill="#8a5a36"/>
     <circle cx="62" cy="62" r="15" fill="#c9936a"/><circle cx="158" cy="62" r="15" fill="#c9936a"/>

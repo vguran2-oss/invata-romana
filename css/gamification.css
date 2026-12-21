@@ -1,0 +1,272 @@
+/* ---------- Statusleiste ---------- */
+.topbar {
+  gap: 0.35rem;
+}
+.chip {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.chip small {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.chip.bad {
+  border-color: var(--red);
+}
+.tabbar a {
+  font-size: 0.7rem;
+  padding: 0.5rem 0.1rem;
+}
+.tabbar .ico {
+  font-size: 1.3rem;
+}
+
+/* ---------- Streak, XP ---------- */
+.flame {
+  display: inline-block;
+  animation: flicker 1.4s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.flame.big {
+  font-size: 2.6rem;
+}
+.flame-off {
+  font-size: 2.6rem;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  25% { transform: scale(1.12) rotate(2deg); }
+  50% { transform: scale(0.96) rotate(-1deg); }
+  75% { transform: scale(1.08) rotate(3deg); }
+}
+.streak-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.streak-card.risk {
+  border-color: var(--yellow);
+}
+.streak-card.lost {
+  border-color: var(--red);
+}
+.streak-card p {
+  margin: 0.1rem 0;
+}
+.meter,
+.xp-meter {
+  height: 12px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter > div,
+.xp-meter > div {
+  height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.xp-meter > div {
+  background: var(--yellow);
+}
+.meter.small {
+  height: 8px;
+  margin: 0.4rem 0 0.2rem;
+}
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Quests ---------- */
+.quests {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.quest {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.quest-icon {
+  font-size: 1.6rem;
+  width: 2rem;
+  text-align: center;
+}
+.quest-body {
+  flex: 1;
+  min-width: 0;
+}
+.quest-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+.quest-reward {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: right;
+  color: var(--muted);
+}
+.quest.done .quest-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.link-more {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-weight: 800;
+  color: var(--btn);
+}
+
+/* ---------- Erfolge ---------- */
+.section-title {
+  margin: 1.2rem 0 0.6rem;
+}
+.section-title small {
+  color: var(--muted);
+}
+.badges {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+.badge {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 0.7rem;
+  text-align: center;
+}
+.badge.got {
+  border-color: var(--yellow);
+  box-shadow: 0 3px 0 #c59f1c;
+}
+.badge-icon {
+  font-size: 2.2rem;
+}
+.badge.locked .badge-icon {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.badge-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.badge-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-height: 2.3em;
+}
+.badge-state {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.badge.got .badge-state {
+  color: var(--green);
+}
+
+/* ---------- Shop ---------- */
+.shop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.shop-item {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+.shop-icon {
+  font-size: 2.2rem;
+}
+.shop-body {
+  flex: 1;
+}
+.shop-body p {
+  margin: 0;
+}
+.shop-item .btn.small {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ---------- In der Lektion ---------- */
+.hearts,
+.combo-badge {
+  font-weight: 900;
+  white-space: nowrap;
+}
+.combo-badge {
+  display: none;
+  color: #d9731a;
+}
+.combo-badge.on {
+  display: block;
+}
+.hearts.shake {
+  animation: shake 0.5s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) scale(1.15); }
+  40% { transform: translateX(6px) scale(1.15); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.feedback {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+}
+.fb-mascot svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+.fb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.rewards-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+  font-weight: 700;
+}
+.rewards-list li {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 0.4rem 0.7rem;
+}
+.celebrate {
+  text-align: center;
+}
+.levelup-num {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--yellow);
+  margin: 0;
+  animation: pop 0.5s ease-out;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}

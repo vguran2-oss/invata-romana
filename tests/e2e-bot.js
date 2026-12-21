@@ -71,7 +71,8 @@ export async function playLesson(opts = {}) {
     } else if ($('.gap-sentence')) {
       kind = 'gap';
       const txt = $('.gap-sentence').innerText.replace(/ /g, '');
-      const g = G.find((x) => x.ro.replace('___', '') === txt);
+      const hint = $('.gap-sentence ~ .hint-small')?.innerText;
+      const g = G.find((x) => x.ro.replace('___', '') === txt && x.de === hint);
       if ($('.options')) $$('.option').find((b) => optText(b) === g.answer[0]).click();
       else {
         const i = $('.answer-input');

@@ -27,6 +27,21 @@
   animation: pop 0.25s ease-out;
 }
 
+@keyframes toast-in {
+  0% {
+    transform: translateX(-50%) translateY(-12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast.pop {
+  animation: toast-in 0.25s ease-out;
+}
+
 dialog[open] {
   animation: pop 0.2s ease-out;
 }

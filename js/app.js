@@ -4,17 +4,27 @@ import { SaveManager } from './save-manager.js';
 import { buildExport, parseImport } from './export-import.js';
 import { createRouter } from './router.js';
 import { loadContent } from './content.js';
+import { loadGameData } from './gamification/data.js';
 import { detectAudio, speak } from './audio.js';
-import { dueCount, isUnlocked, learnedWordCount, reviewCandidates } from './learning.js';
+import { dayKey, dueCount, isUnlocked, learnedWordCount, reviewCandidates } from './learning.js';
+import { levelInfo } from './gamification/levels.js';
+import { MAX_HEARTS, currentHearts, msToNextHeart, refreshHearts } from './gamification/hearts.js';
+import { effectiveStreak, streakState } from './gamification/streak.js';
+import { ensureQuests, questDef } from './gamification/quests.js';
+import { metrics, metricValue } from './gamification/achievements.js';
+import { buyConsumable } from './gamification/shop.js';
+import { settle } from './gamification/engine.js';
+import { playSound } from './gamification/sounds.js';
 import { pathHTML } from './views/path.js';
 import { runLesson } from './views/lesson.js';
 import { confirmDialog, infoDialog, toast, downloadFile, formatDate, mascotSVG, esc } from './ui.js';
 
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 const root = document.getElementById('app');
 
 let manager;
 let content = null;
+let game = null;
 let audioInfo = { tts: false, roVoice: false, stt: false };
 let persisted = null;
 let route = 'home';
@@ -22,6 +32,7 @@ let backendName = 'indexeddb';
 let lsAvailable = true;
 let activeLesson = null;
 let scrollToCurrent = false;
+let renderedHearts = null;
 
 function pickLocalStorage() {
   try {
@@ -44,7 +55,11 @@ function pickBackend() {
   }
 }
 
-const level = (xp) => Math.floor(xp / 100) + 1;
+const sound = (name) => playSound(name, manager.state.settings.sound);
+const mmss = (ms) => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
 
 function applyTheme() {
   const t = manager.state.settings.theme;
@@ -52,20 +67,46 @@ function applyTheme() {
   else delete document.documentElement.dataset.theme;
 }
 
-function shell(content_) {
+// ---------- Hilfen für Herzen und Tagesquests ----------
+/** Schreibt nachgewachsene Herzen und die Tagesquests in den Spielstand (nur wenn nötig). */
+async function syncDaily() {
+  const now = Date.now();
   const s = manager.state;
+  const needsHearts = currentHearts(s.profile, now) !== s.profile.hearts;
+  const needsQuests = s.quests.day !== dayKey(now);
+  if (!needsHearts && !needsQuests) return;
+  await manager.update((d) => {
+    refreshHearts(d.profile, now);
+    ensureQuests(d, now, game.quests);
+  });
+}
+
+// ---------- Ansichten ----------
+function topbar() {
+  const s = manager.state;
+  const now = Date.now();
+  const lv = levelInfo(s.profile.xp);
+  const hearts = currentHearts(s.profile, now);
+  renderedHearts = hearts;
+  const streak = effectiveStreak(s.profile, now);
+  const next = msToNextHeart(s.profile, now);
+  return `<header class="topbar">
+    <span class="chip" aria-label="Level ${lv.level}">⭐ ${lv.level}</span>
+    <span class="chip ${hearts === 0 ? 'bad' : ''}" aria-label="${hearts} von ${MAX_HEARTS} Herzen">❤️ ${hearts}${next ? ` <small data-heart-timer>${mmss(next)}</small>` : ''}</span>
+    <span class="chip" aria-label="Streak ${streak} Tage"><span class="${streak ? 'flame' : ''}">🔥</span> ${streak}</span>
+    <span class="chip" aria-label="${s.profile.coins} Lei">🪙 ${s.profile.coins}</span>
+  </header>`;
+}
+
+function shell(content_) {
+  const tab = (name, icon, label) =>
+    `<a href="#/${name}" ${route === name ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">${icon}</span>${label}</a>`;
   return `
     <div class="shell">
-      <header class="topbar">
-        <span class="chip" aria-label="Level ${level(s.profile.xp)}">⭐ Lvl ${level(s.profile.xp)}</span>
-        <span class="chip" aria-label="${s.profile.xp} Erfahrungspunkte">✨ ${s.profile.xp} XP</span>
-        <span class="chip" aria-label="${s.profile.coins} Lei">🪙 ${s.profile.coins}</span>
-      </header>
+      ${topbar()}
       <main id="main" tabindex="-1">${content_}</main>
       <nav class="tabbar" aria-label="Hauptmenü">
-        <a href="#/home" ${route === 'home' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">🏠</span>Lernen</a>
-        <a href="#/review" ${route === 'review' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">🔁</span>Wiederholen</a>
-        <a href="#/settings" ${route === 'settings' ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">⚙️</span>Einstellungen</a>
+        ${tab('home', '🏠', 'Lernen')}${tab('review', '🔁', 'Üben')}${tab('rewards', '🏆', 'Erfolge')}${tab('shop', '🛒', 'Shop')}${tab('settings', '⚙️', 'Mehr')}
       </nav>
     </div>`;
 }
@@ -89,23 +130,127 @@ function audioNote() {
   return '';
 }
 
+function questRows() {
+  const s = manager.state;
+  return s.quests.list
+    .map((e) => {
+      const def = questDef(game.quests, e.id);
+      if (!def) return '';
+      const pct = Math.round((e.progress / def.goal) * 100);
+      return `<li class="quest ${e.done ? 'done' : ''}">
+        <span class="quest-icon" aria-hidden="true">${e.done ? '✅' : def.icon}</span>
+        <div class="quest-body">
+          <div class="quest-text">${esc(def.text)}</div>
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${def.goal}" aria-valuenow="${e.progress}" aria-label="${esc(def.text)}"><div style="width:${pct}%"></div></div>
+        </div>
+        <span class="quest-reward">${e.progress}/${def.goal}<br>+${def.reward} 🪙</span>
+      </li>`;
+    })
+    .join('');
+}
+
+const STREAK_TEXT = {
+  done: (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'} in Folge – heute schon geschafft! 🎉`,
+  risk: (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'} in Folge – lerne heute, damit er nicht endet!`,
+  frozen: (n) => `${n} Tage – dein Streak-Freeze schützt ihn, sobald du wieder lernst. 🧊`,
+  lost: () => 'Dein Streak ist leider gerissen. Starte heute einen neuen!',
+  none: () => 'Starte heute deinen Streak: jeden Tag eine Lektion!',
+};
+
 function homeView() {
   const s = manager.state;
-  const due = dueCount(content, s.words, Date.now());
+  const now = Date.now();
+  const due = dueCount(content, s.words, now);
   const learned = learnedWordCount(s.words);
-  const greeting = learned === 0 && Object.keys(s.progress).length === 0 ? 'Salut! Ich bin Brădut. Starte unten deine erste Lektion.' : 'Bun venit înapoi! Schön, dass du wieder da bist.';
+  const lv = levelInfo(s.profile.xp);
+  const state = streakState(s.profile, now);
+  const n = effectiveStreak(s.profile, now);
+  const mood = state === 'lost' ? 'sad' : state === 'done' ? 'cheer' : 'happy';
+  const greeting = learned === 0 && Object.keys(s.progress).length === 0 ? 'Salut! Ich bin Brădut. Starte unten deine erste Lektion.' : state === 'risk' ? 'Hai! Eine Lektion rettet deinen Streak!' : 'Bun venit înapoi! Schön, dass du wieder da bist.';
   return `
     ${backupBanner()}
     <section class="card hero compact">
-      <div class="hero-mascot">${mascotSVG()}</div>
-      <div>
+      <div class="hero-mascot">${mascotSVG(mood)}</div>
+      <div class="hero-text">
         <p class="speech">${esc(greeting)}</p>
-        <p class="hint-small">📚 ${learned} Wörter gelernt${due ? ` · 🔁 ${due} zum Wiederholen` : ''}</p>
+        <div class="xp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${lv.need}" aria-valuenow="${lv.into}" aria-label="Fortschritt zu Level ${lv.level + 1}"><div style="width:${Math.round(lv.pct * 100)}%"></div></div>
+        <p class="hint-small">⭐ Level ${lv.level} · ${lv.into}/${lv.need} XP · 📚 ${learned} Wörter${due ? ` · 🔁 ${due} fällig` : ''}</p>
         ${due ? '<a class="btn small" href="#/review">Jetzt wiederholen</a>' : ''}
       </div>
     </section>
+    <section class="card streak-card ${state}">
+      <div class="streak-flame" aria-hidden="true">${n ? '<span class="flame big">🔥</span>' : '<span class="flame-off">🔥</span>'}</div>
+      <div><strong>${n} ${n === 1 ? 'Tag' : 'Tage'} Streak</strong><p class="hint-small">${STREAK_TEXT[state](n)}</p>
+      <p class="hint-small">🧊 Freezes: ${s.profile.freezes}</p></div>
+    </section>
+    <section class="card">
+      <h2>🎯 Tagesquests</h2>
+      <ul class="quests">${questRows()}</ul>
+      <a href="#/rewards" class="link-more">Alle Quests und Erfolge →</a>
+    </section>
     ${audioNote()}
     <div class="path">${pathHTML(content, s.progress)}</div>`;
+}
+
+function rewardsView() {
+  const s = manager.state;
+  const m = metrics(s);
+  const defs = game.achievements;
+  const unlocked = defs.filter((a) => s.achievements[a.id]);
+  const sorted = [...defs].sort((a, b) => !!s.achievements[b.id] - !!s.achievements[a.id]);
+  const cards = sorted
+    .map((a) => {
+      const got = s.achievements[a.id];
+      const value = Math.min(a.target, metricValue(m, a.metric));
+      return `<li class="badge ${got ? 'got' : 'locked'}">
+        <div class="badge-icon" aria-hidden="true">${a.icon}</div>
+        <div class="badge-title">${esc(a.title)}</div>
+        <div class="badge-desc">${esc(a.desc)}</div>
+        ${got ? `<div class="badge-state">✔ ${formatDate(got.unlockedAt).split(',')[0]}</div>` : `<div class="meter small" aria-hidden="true"><div style="width:${Math.round((value / a.target) * 100)}%"></div></div><div class="badge-state">${value}/${a.target} · +${a.reward} 🪙</div>`}
+      </li>`;
+    })
+    .join('');
+  return `
+    <section class="card">
+      <h2>🎯 Tagesquests</h2>
+      <ul class="quests">${questRows()}</ul>
+      <p class="hint-small">Alle 3 geschafft: +${game.quests.allDoneBonus} 🪙 Bonus. Morgen gibt es neue Quests.</p>
+    </section>
+    <section>
+      <h2 class="section-title">🏆 Erfolge <small>${unlocked.length}/${defs.length}</small></h2>
+      <ul class="badges">${cards}</ul>
+    </section>`;
+}
+
+function shopView() {
+  const s = manager.state;
+  const now = Date.now();
+  const hearts = currentHearts(s.profile, now);
+  const items = game.shop.consumables
+    .map((it) => {
+      let owned = '';
+      let disabled = s.profile.coins < it.price;
+      if (it.id === 'streak-freeze') {
+        owned = `Du hast: ${s.profile.freezes}/${it.max}`;
+        disabled ||= s.profile.freezes >= it.max;
+      } else {
+        owned = `Herzen: ${hearts}/${MAX_HEARTS}`;
+        disabled ||= hearts >= MAX_HEARTS;
+      }
+      return `<li class="shop-item">
+        <div class="shop-icon" aria-hidden="true">${it.icon}</div>
+        <div class="shop-body"><strong>${esc(it.title)}</strong><p class="hint-small">${esc(it.desc)}</p><p class="hint-small">${owned}</p></div>
+        <button class="btn small" data-action="buy" data-id="${esc(it.id)}" ${disabled ? 'disabled' : ''} aria-label="${esc(it.title)} kaufen für ${it.price} Lei">${it.price} 🪙</button>
+      </li>`;
+    })
+    .join('');
+  return `
+    <section class="card hero compact">
+      <div class="hero-mascot">${mascotSVG('happy')}</div>
+      <div><p class="speech">Du hast <strong>${s.profile.coins} 🪙 Lei</strong>.</p><p class="hint-small">Lei verdienst du mit Lektionen, perfekten Runden, Streaks, Quests und Erfolgen.</p></div>
+    </section>
+    <section class="card"><h2>🛒 Shop</h2><ul class="shop-list">${items}</ul></section>
+    <section class="card"><h2>👒 Outfits</h2><p>Hüte, Brillen, Ia-Blusen und Karpaten-Hintergründe für Brădut kommen in der nächsten Phase. Spar schon mal Lei! 🪙</p></section>`;
 }
 
 function reviewEmptyView() {
@@ -122,7 +267,7 @@ function settingsView() {
   const h = manager.health;
   return `
     <section class="card">
-      <h2>Darstellung</h2>
+      <h2>Darstellung und Ton</h2>
       <label class="field">Farbschema
         <select data-action="theme">
           <option value="auto" ${s.settings.theme === 'auto' ? 'selected' : ''}>Automatisch (System)</option>
@@ -130,9 +275,10 @@ function settingsView() {
           <option value="dark" ${s.settings.theme === 'dark' ? 'selected' : ''}>Dunkel</option>
         </select>
       </label>
+      <label class="check"><input type="checkbox" data-action="sound" ${s.settings.sound ? 'checked' : ''}> Soundeffekte</label>
     </section>
     <section class="card">
-      <h2>🔊 Audio</h2>
+      <h2>🔊 Aussprache</h2>
       <label class="check"><input type="checkbox" data-action="autoAudio" ${s.settings.autoAudio ? 'checked' : ''} ${audioInfo.tts ? '' : 'disabled'}> Wörter automatisch vorlesen</label>
       <label class="check"><input type="checkbox" data-action="speaking" ${s.settings.speaking ? 'checked' : ''} ${audioInfo.stt ? '' : 'disabled'}> Sprechübungen (Mikrofon) ${audioInfo.stt ? '' : '<small>(nicht verfügbar)</small>'}</label>
       <label class="field">Sprechtempo
@@ -173,8 +319,8 @@ function settingsView() {
 
 function render() {
   if (activeLesson) return; // während einer Lektion nicht neu zeichnen
-  const view = route === 'settings' ? settingsView() : route === 'review' ? reviewEmptyView() : homeView();
-  root.innerHTML = shell(view);
+  const views = { settings: settingsView, review: reviewEmptyView, rewards: rewardsView, shop: shopView, home: homeView };
+  root.innerHTML = shell((views[route] ?? homeView)());
   applyTheme();
   if (scrollToCurrent && route === 'home') {
     scrollToCurrent = false;
@@ -183,17 +329,33 @@ function render() {
 }
 
 // ---------- Lektionen ----------
-function leaveLesson() {
+function go(hash) {
+  activeLesson?.destroy();
   activeLesson = null;
-  location.hash = '#/home';
-  render();
+  if (location.hash === hash) {
+    route = hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+    render();
+  } else location.hash = hash;
 }
 
-function startLesson(id) {
+async function startLesson(id) {
   const entry = content.lessonById.get(id);
   if (!entry || !isUnlocked(content, manager.state.progress, id)) {
     toast('Diese Lektion ist noch gesperrt.');
-    location.hash = '#/home';
+    return go('#/home');
+  }
+  await syncDaily();
+  const now = Date.now();
+  if (currentHearts(manager.state.profile, now) === 0) {
+    const wait = Math.ceil(msToNextHeart(manager.state.profile, now) / 60000);
+    go('#/home');
+    const practice = await confirmDialog({
+      title: 'Keine Herzen mehr 💔',
+      text: `<p>Mit einer <strong>Übungsrunde</strong> (ab 60 %) verdienst du ein Herz zurück. Oder du kaufst Herzen im Shop, oder wartest ca. ${wait} Min.</p>`,
+      okLabel: 'Übungsrunde',
+      cancelLabel: 'Später',
+    });
+    if (practice) location.hash = '#/review';
     return;
   }
   const { lesson, unit } = entry;
@@ -201,13 +363,14 @@ function startLesson(id) {
   activeLesson = runLesson({
     root,
     content,
+    game,
     manager,
     audioInfo,
     lesson,
     title: lesson.test ? lesson.title : `${unit.title}: ${lesson.title}`,
     tip: lesson.test ? unit.tip : lesson.tip,
     spec: lesson.test ? { test: true, unitId: unit.id } : lesson,
-    onExit: leaveLesson,
+    go,
     onRestart: () => {
       activeLesson = null;
       startLesson(id);
@@ -215,7 +378,8 @@ function startLesson(id) {
   });
 }
 
-function startReview() {
+async function startReview() {
+  await syncDaily();
   const ids = reviewCandidates(content, manager.state.words, Date.now(), 8);
   if (!ids.length) {
     render();
@@ -225,12 +389,13 @@ function startReview() {
   activeLesson = runLesson({
     root,
     content,
+    game,
     manager,
     audioInfo,
     isReview: true,
-    title: 'Wiederholen',
+    title: 'Übungsrunde',
     spec: { words: ids },
-    onExit: leaveLesson,
+    go,
     onRestart: () => {
       activeLesson = null;
       startReview();
@@ -263,6 +428,7 @@ async function doImport(file) {
   });
   if (!ok) return;
   await manager.importSave(res.save);
+  await syncDaily();
   toast('Spielstand geladen ✔');
 }
 
@@ -284,7 +450,27 @@ async function doReset() {
   const { filename, text } = buildExport(manager.state);
   downloadFile(filename, text); // automatischer Export VOR dem Reset
   await manager.reset({ confirmations: 2, exported: true });
+  await syncDaily();
   toast('Zurückgesetzt. Das Backup liegt in deinen Downloads.');
+}
+
+async function doBuy(id) {
+  const item = game.shop.consumables.find((i) => i.id === id);
+  if (!item) return;
+  let result = { ok: false };
+  let badges = [];
+  await manager.update((d) => {
+    const now = Date.now();
+    result = buyConsumable(d, item, now);
+    if (result.ok) badges = settle(d, game, now);
+  });
+  if (!result.ok) return toast(result.error);
+  sound('coin');
+  toast(`${item.icon} ${item.title} gekauft!`);
+  for (const a of badges) {
+    toast(`${a.icon} Erfolg: ${a.title} (+${a.reward} 🪙)`);
+    sound('badge');
+  }
 }
 
 root.addEventListener('click', async (e) => {
@@ -301,6 +487,9 @@ root.addEventListener('click', async (e) => {
         await infoDialog({ title: unit.tip.title, text: `${unit.tip.html}<p class="hint-small"><strong>Ziel:</strong> ${esc(unit.goal)}</p>` });
         break;
       }
+      case 'buy':
+        await doBuy(el.dataset.id);
+        break;
       case 'test-voice':
         if (!(await speak('Bună ziua!', { rate: manager.state.settings.ttsRate }))) toast('Keine Sprachausgabe möglich.');
         break;
@@ -324,7 +513,10 @@ root.addEventListener('change', async (e) => {
   const t = e.target;
   try {
     if (t.matches('[data-action="theme"]')) await manager.update((s) => void (s.settings.theme = t.value));
-    else if (t.matches('[data-action="autoAudio"]')) await manager.update((s) => void (s.settings.autoAudio = t.checked));
+    else if (t.matches('[data-action="sound"]')) {
+      await manager.update((s) => void (s.settings.sound = t.checked));
+      sound('correct');
+    } else if (t.matches('[data-action="autoAudio"]')) await manager.update((s) => void (s.settings.autoAudio = t.checked));
     else if (t.matches('[data-action="speaking"]')) await manager.update((s) => void (s.settings.speaking = t.checked));
     else if (t.matches('[data-action="ttsRate"]')) await manager.update((s) => void (s.settings.ttsRate = Number(t.value)));
     else if (t.id === 'import-file' && t.files[0]) {
@@ -344,6 +536,24 @@ function showFatal(title, message, retry = true) {
     ${retry ? '<button class="btn" onclick="location.reload()">Erneut versuchen</button>' : ''}</main></div>`;
 }
 
+/** Zählt die Herz-Uhr herunter; schreibt nachgewachsene Herzen in den Spielstand. */
+function startTicker() {
+  setInterval(() => {
+    if (activeLesson || !manager?.state) return;
+    const now = Date.now();
+    const hearts = currentHearts(manager.state.profile, now);
+    if (hearts !== renderedHearts) {
+      syncDaily();
+      return;
+    }
+    const el = document.querySelector('[data-heart-timer]');
+    if (el) el.textContent = mmss(msToNextHeart(manager.state.profile, now));
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !activeLesson) syncDaily();
+  });
+}
+
 async function start() {
   const backend = pickBackend();
   manager = new SaveManager({ backend, ls: pickLocalStorage(), storageApi: navigator.storage });
@@ -354,16 +564,17 @@ async function start() {
     return;
   }
   try {
-    content = await loadContent();
+    [content, game] = await Promise.all([loadContent(), loadGameData()]);
   } catch (err) {
     console.error(err);
     showFatal('Lerninhalte konnten nicht geladen werden', 'Bist du offline? Beim ersten Start wird eine Internetverbindung benötigt. Dein Fortschritt ist sicher.');
     return;
   }
   [audioInfo, persisted] = await Promise.all([detectAudio().catch(() => audioInfo), manager.requestPersistence()]);
+  await syncDaily();
   manager.onChange(render);
 
-  const router = createRouter(['home', 'review', 'settings', 'lesson'], (name, param) => {
+  const router = createRouter(['home', 'review', 'rewards', 'shop', 'settings', 'lesson'], (name, param) => {
     if (name !== 'lesson' && name !== 'review') {
       activeLesson?.destroy();
       activeLesson = null;
@@ -379,6 +590,7 @@ async function start() {
     document.getElementById('main')?.focus({ preventScroll: true });
   });
   router.start();
+  startTicker();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service Worker:', e.message));
