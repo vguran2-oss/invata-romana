@@ -21,6 +21,7 @@
     import './content-suite.js';
     import './engine-suite.js';
     import './game-suite.js';
+    import './avatar-suite.js';
     const log = document.getElementById('log');
     const { failed, passed, total } = await runAll((l) => (log.textContent += l + '\n'));
     const r = document.getElementById('result');

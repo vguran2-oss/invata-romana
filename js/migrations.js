@@ -2,7 +2,7 @@
 // Regel: Ein App-Update darf alte Spielstände NIE zurücksetzen, sondern migriert sie.
 // Neue Schema-Version = SCHEMA_VERSION erhöhen + Eintrag in MIGRATIONS ergänzen.
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const defaultCounters = () => ({
   perfectLessons: 0,
@@ -35,7 +35,7 @@ export function defaultSave(now = Date.now()) {
     counters: defaultCounters(), // Zähler für Erfolge (Phase 3)
     progress: {}, // { "u01-l1": { status, bestScore, completedAt } }
     words: {}, // SRS-Karten pro Wort-ID
-    inventory: { owned: [], equipped: {} },
+    inventory: { owned: ['fur-brown'], equipped: {} }, // Standard-Fell gehört immer dazu
     quests: {},
     achievements: {},
     stats: { days: {} },
@@ -71,6 +71,14 @@ export const MIGRATIONS = {
       save.counters.coinsEarned = save.profile?.coins ?? 0;
       save.counters.perfectLessons = Object.values(save.progress ?? {}).filter((p) => p.bestScore === 1).length;
     }
+    return save;
+  },
+  // Version 4 (Phase 4): Avatar-Inventar. Das Standard-Fell gehört jedem Spielstand; gekaufte Items bleiben.
+  4: (save) => {
+    save.inventory ??= { owned: [], equipped: {} };
+    save.inventory.owned ??= [];
+    save.inventory.equipped ??= {};
+    if (!save.inventory.owned.includes('fur-brown')) save.inventory.owned.unshift('fur-brown');
     return save;
   },
 };

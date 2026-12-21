@@ -29,6 +29,15 @@
     { "id": "coins-100", "icon": "🪙", "title": "Lei-Sammler", "desc": "Verdiene insgesamt 100 Lei.", "metric": "coinsEarned", "target": 100, "reward": 10 },
     { "id": "quests-5", "icon": "🎯", "title": "Questjäger", "desc": "Erfülle 5 Tagesquests.", "metric": "questsDone", "target": 5, "reward": 20 },
     { "id": "quests-all", "icon": "🏆", "title": "Tagessieger", "desc": "Erfülle alle 3 Tagesquests an einem Tag.", "metric": "allQuestDays", "target": 1, "reward": 25 },
-    { "id": "hearts-5", "icon": "💔", "title": "Aus Fehlern lernt man", "desc": "Verliere 5 Herzen. Fehler gehören dazu!", "metric": "heartsLost", "target": 5, "reward": 10 }
+    { "id": "hearts-5", "icon": "💔", "title": "Aus Fehlern lernt man", "desc": "Verliere 5 Herzen. Fehler gehören dazu!", "metric": "heartsLost", "target": 5, "reward": 10 },
+    { "id": "look-1", "icon": "👕", "title": "Neuer Look", "desc": "Kaufe dein erstes Item für Brădut.", "metric": "itemsOwned", "target": 1, "reward": 5 },
+    { "id": "look-5", "icon": "👗", "title": "Garderobe", "desc": "Besitze 5 Items für Brădut.", "metric": "itemsOwned", "target": 5, "reward": 20 },
+    { "id": "look-12", "icon": "🪞", "title": "Modebär", "desc": "Besitze 12 Items für Brădut.", "metric": "itemsOwned", "target": 12, "reward": 50 },
+    { "id": "tracht", "icon": "🇷🇴", "title": "Ganz in Tracht", "desc": "Trage Ia-Bluse, Căciulă und Mărțișor gleichzeitig.", "metric": "tracht", "target": 1, "reward": 30 },
+    { "id": "unit-4", "icon": "🧩", "title": "Genus-Profi", "desc": "Bestehe den Test von Unit 4.", "metric": "test:u04", "target": 1, "reward": 20 },
+    { "id": "unit-5", "icon": "🔗", "title": "Artikel-Meister", "desc": "Bestehe den Test von Unit 5.", "metric": "test:u05", "target": 1, "reward": 20 },
+    { "id": "unit-6", "icon": "🏃", "title": "Verben in Bewegung", "desc": "Bestehe den Test von Unit 6.", "metric": "test:u06", "target": 1, "reward": 20 },
+    { "id": "unit-7", "icon": "🛒", "title": "Alltagsheld", "desc": "Bestehe den Test von Unit 7.", "metric": "test:u07", "target": 1, "reward": 20 },
+    { "id": "unit-8", "icon": "🎨", "title": "Farbenfroh", "desc": "Bestehe den Test von Unit 8.", "metric": "test:u08", "target": 1, "reward": 20 }
   ]
 }

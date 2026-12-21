@@ -1,8 +1,46 @@
 {
-  "version": 1,
+  "version": 2,
   "consumables": [
     { "id": "streak-freeze", "icon": "🧊", "title": "Streak-Freeze", "desc": "Rettet deinen Streak, wenn du einen Tag verpasst. Wird automatisch eingesetzt.", "price": 50, "max": 2 },
     { "id": "heart-one", "icon": "💗", "title": "+1 Herz", "desc": "Ein Herz sofort zurück.", "price": 10 },
     { "id": "heart-refill", "icon": "❤️", "title": "Alle Herzen", "desc": "Füllt alle Herzen auf.", "price": 30 }
+  ],
+  "slots": [
+    { "id": "background", "icon": "🖼️", "label": "Hintergrund", "removable": true },
+    { "id": "fur", "icon": "🎨", "label": "Fell", "removable": false },
+    { "id": "outfit", "icon": "👕", "label": "Outfit", "removable": true },
+    { "id": "hat", "icon": "🎩", "label": "Kopf", "removable": true },
+    { "id": "glasses", "icon": "👓", "label": "Brille", "removable": true },
+    { "id": "extra", "icon": "✨", "label": "Extra", "removable": true }
+  ],
+  "items": [
+    { "id": "fur-brown", "slot": "fur", "icon": "🟤", "title": "Karpaten-Braun", "desc": "Das klassische Bärenfell.", "price": 0 },
+    { "id": "fur-honey", "slot": "fur", "icon": "🍯", "title": "Honiggold", "desc": "Süß wie Honig.", "price": 40 },
+    { "id": "fur-black", "slot": "fur", "icon": "⚫", "title": "Schwarzbär", "desc": "Dunkel und geheimnisvoll.", "price": 40 },
+    { "id": "fur-polar", "slot": "fur", "icon": "⚪", "title": "Eisbär-Weiß", "desc": "Frisch wie Schnee auf den Gipfeln.", "price": 60 },
+
+    { "id": "outfit-ia", "slot": "outfit", "icon": "👚", "title": "Ia-Bluse", "desc": "Die traditionelle rumänische Bluse mit Stickerei.", "price": 80 },
+    { "id": "outfit-cojoc", "slot": "outfit", "icon": "🧥", "title": "Cojoc", "desc": "Warme Schaffell-Weste aus den Karpaten.", "price": 120 },
+    { "id": "outfit-hoodie", "slot": "outfit", "icon": "👕", "title": "Blauer Hoodie", "desc": "Gemütlich zum Lernen.", "price": 60 },
+    { "id": "outfit-trikot", "slot": "outfit", "icon": "⚽", "title": "Tricolor-Trikot", "desc": "In Blau, Gelb und Rot.", "price": 70 },
+
+    { "id": "hat-caciula", "slot": "hat", "icon": "🎩", "title": "Căciulă", "desc": "Die traditionelle Fellmütze.", "price": 70 },
+    { "id": "hat-paie", "slot": "hat", "icon": "👒", "title": "Strohhut", "desc": "Für heiße Sommertage auf dem Land.", "price": 40 },
+    { "id": "hat-bere", "slot": "hat", "icon": "🧢", "title": "Bommelmütze", "desc": "Blau mit gelbem Bommel.", "price": 30 },
+    { "id": "hat-coroana", "slot": "hat", "icon": "👑", "title": "Krone", "desc": "Für echte Lern-Könige.", "price": 200 },
+
+    { "id": "glasses-round", "slot": "glasses", "icon": "👓", "title": "Runde Brille", "desc": "Klug und stilvoll.", "price": 40 },
+    { "id": "glasses-sun", "slot": "glasses", "icon": "🕶️", "title": "Sonnenbrille", "desc": "Cool bleiben beim Vokabeln lernen.", "price": 50 },
+    { "id": "glasses-monocle", "slot": "glasses", "icon": "🧐", "title": "Monokel", "desc": "Sehr vornehm.", "price": 80 },
+
+    { "id": "extra-martisor", "slot": "extra", "icon": "🌸", "title": "Mărțișor", "desc": "Rot-weißer Frühlingsschmuck vom 1. März.", "price": 25 },
+    { "id": "extra-esarfa", "slot": "extra", "icon": "🧣", "title": "Tricolor-Schal", "desc": "Blau, Gelb, Rot um den Hals.", "price": 60 },
+    { "id": "extra-papion", "slot": "extra", "icon": "🎀", "title": "Fliege", "desc": "Festlich und fein.", "price": 35 },
+    { "id": "extra-floare", "slot": "extra", "icon": "🌼", "title": "Blume am Ohr", "desc": "Ein Hauch Frühling.", "price": 20 },
+
+    { "id": "bg-carpati", "slot": "background", "icon": "🏔️", "title": "Karpaten", "desc": "Berge und Tannenwälder.", "price": 90 },
+    { "id": "bg-sat", "slot": "background", "icon": "🏡", "title": "Dorf", "desc": "Sonnige Wiese mit Häuschen.", "price": 50 },
+    { "id": "bg-noapte", "slot": "background", "icon": "🌙", "title": "Sternennacht", "desc": "Mond und Sterne.", "price": 60 },
+    { "id": "bg-mare", "slot": "background", "icon": "🏖️", "title": "Schwarzes Meer", "desc": "Strand und Wellen.", "price": 70 }
   ]
 }

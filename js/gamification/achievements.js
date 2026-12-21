@@ -21,6 +21,13 @@ export function metrics(save) {
     questsDone: save.counters.questsDone,
     allQuestDays: save.counters.allQuestDays,
     heartsLost: save.counters.heartsLost,
+    itemsOwned: Math.max(0, save.inventory.owned.length - 1), // ohne das Standard-Fell
+    tracht:
+      save.inventory.equipped.outfit === 'outfit-ia' &&
+      save.inventory.equipped.hat === 'hat-caciula' &&
+      save.inventory.equipped.extra === 'extra-martisor'
+        ? 1
+        : 0,
     testsDone: done.filter((id) => id.endsWith('-test')),
   };
 }

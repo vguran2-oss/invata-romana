@@ -1,0 +1,139 @@
+/* Maskottchen-SVG hat jetzt ein Hochformat (mit Oberkörper) */
+.hero-mascot {
+  display: block;
+  flex: none;
+  text-decoration: none;
+}
+.hero.compact .hero-mascot svg {
+  width: 92px;
+  height: auto;
+}
+.hero svg,
+.tip-mascot svg {
+  height: auto;
+}
+.tip-mascot svg {
+  width: 130px;
+}
+.fb-mascot svg {
+  width: 50px;
+  height: auto;
+}
+
+/* ---------- Avatar-Editor ---------- */
+.avatar-stage {
+  text-align: center;
+  padding: 0.6rem;
+}
+.avatar-preview svg {
+  width: min(62vw, 260px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.try-note {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+}
+.slot-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.7rem;
+  scrollbar-width: thin;
+}
+.slot-tab {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 68px;
+  min-height: 56px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.slot-tab[aria-selected='true'] {
+  border-color: var(--btn);
+  background: color-mix(in srgb, var(--btn) 14%, var(--surface));
+}
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.item-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.3rem;
+  min-height: 104px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--border);
+}
+.item-tile.selected {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 16%, var(--surface));
+}
+.item-tile.trying {
+  border-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 26%, var(--surface));
+}
+.item-tile.locked .item-icon {
+  filter: grayscale(0.6);
+  opacity: 0.8;
+}
+.item-icon {
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+.item-title {
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.item-state {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.buy-panel {
+  border-color: var(--yellow);
+}
+.buy-panel h2 {
+  margin-bottom: 0.2rem;
+}
+.avatar-teaser {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+.avatar-teaser h2 {
+  margin-bottom: 0.2rem;
+}
+.avatar-teaser p {
+  margin: 0 0 0.35rem;
+}
+.avatar-mini {
+  flex: none;
+}
+.avatar-mini svg {
+  width: 96px;
+  height: auto;
+  display: block;
+}

@@ -1,6 +1,6 @@
 // Winziger statischer Server für die lokale Entwicklung: node tools/serve.mjs [port]
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,6 +19,17 @@ const types = {
 
 createServer(async (req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+
+  // Nur für die Entwicklung: tools/make-icons (im Browser) speichert gerenderte PNG-Icons.
+  if (req.method === 'POST' && urlPath === '/__save-icon') {
+    const name = new URL(req.url, 'http://x').searchParams.get('name') ?? '';
+    if (!/^[\w-]+\.png$/.test(name)) return void res.writeHead(400).end('Ungültiger Name');
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const b64 = Buffer.concat(chunks).toString('utf8').replace(/^data:image\/png;base64,/, '');
+    await writeFile(join(root, 'assets', 'icons', name), Buffer.from(b64, 'base64'));
+    return void res.writeHead(200).end('ok');
+  }
   let file = normalize(join(root, urlPath));
   if (!file.startsWith(root)) {
     res.writeHead(403).end();

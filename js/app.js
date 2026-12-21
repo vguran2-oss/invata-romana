@@ -17,9 +17,11 @@ import { settle } from './gamification/engine.js';
 import { playSound } from './gamification/sounds.js';
 import { pathHTML } from './views/path.js';
 import { runLesson } from './views/lesson.js';
-import { confirmDialog, infoDialog, toast, downloadFile, formatDate, mascotSVG, esc } from './ui.js';
+import { avatarEditorHTML } from './views/avatar.js';
+import { buyAndEquip, equipItem, lookOf, owns, unequipSlot } from './avatar/inventory.js';
+import { confirmDialog, infoDialog, toast, downloadFile, formatDate, mascotSVG, setLook, esc } from './ui.js';
 
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 const root = document.getElementById('app');
 
 let manager;
@@ -33,6 +35,7 @@ let lsAvailable = true;
 let activeLesson = null;
 let scrollToCurrent = false;
 let renderedHearts = null;
+const editor = { slot: 'outfit', previewId: null }; // Zustand des Avatar-Editors (nicht gespeichert)
 
 function pickLocalStorage() {
   try {
@@ -99,8 +102,10 @@ function topbar() {
 }
 
 function shell(content_) {
-  const tab = (name, icon, label) =>
-    `<a href="#/${name}" ${route === name ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">${icon}</span>${label}</a>`;
+  const tab = (name, icon, label) => {
+    const current = route === name || (name === 'shop' && route === 'avatar');
+    return `<a href="#/${name}" ${current ? 'aria-current="page"' : ''}><span class="ico" aria-hidden="true">${icon}</span>${label}</a>`;
+  };
   return `
     <div class="shell">
       ${topbar()}
@@ -170,7 +175,7 @@ function homeView() {
   return `
     ${backupBanner()}
     <section class="card hero compact">
-      <div class="hero-mascot">${mascotSVG(mood)}</div>
+      <a class="hero-mascot" href="#/avatar" aria-label="Brădut anpassen: Outfits und Avatar-Editor">${mascotSVG(mood)}</a>
       <div class="hero-text">
         <p class="speech">${esc(greeting)}</p>
         <div class="xp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${lv.need}" aria-valuenow="${lv.into}" aria-label="Fortschritt zu Level ${lv.level + 1}"><div style="width:${Math.round(lv.pct * 100)}%"></div></div>
@@ -249,8 +254,21 @@ function shopView() {
       <div class="hero-mascot">${mascotSVG('happy')}</div>
       <div><p class="speech">Du hast <strong>${s.profile.coins} 🪙 Lei</strong>.</p><p class="hint-small">Lei verdienst du mit Lektionen, perfekten Runden, Streaks, Quests und Erfolgen.</p></div>
     </section>
-    <section class="card"><h2>🛒 Shop</h2><ul class="shop-list">${items}</ul></section>
-    <section class="card"><h2>👒 Outfits</h2><p>Hüte, Brillen, Ia-Blusen und Karpaten-Hintergründe für Brădut kommen in der nächsten Phase. Spar schon mal Lei! 🪙</p></section>`;
+    <section class="card avatar-teaser">
+      <a class="avatar-mini" href="#/avatar" aria-label="Avatar-Editor öffnen">${mascotSVG('happy')}</a>
+      <div>
+        <h2>👒 Outfits &amp; Avatar</h2>
+        <p>Ia-Bluse, Căciulă, Mărțișor, Karpaten-Hintergrund und mehr: ${game.shop.items.length} Items für Brădut.</p>
+        <p class="hint-small">Du besitzt ${s.inventory.owned.length - 1} von ${game.shop.items.length - 1}.</p>
+        <a class="btn small" href="#/avatar">Avatar-Editor öffnen</a>
+      </div>
+    </section>
+    <section class="card"><h2>🛒 Verbrauchsartikel</h2><ul class="shop-list">${items}</ul></section>`;
+}
+
+function avatarView() {
+  const s = manager.state;
+  return avatarEditorHTML({ game, inventory: s.inventory, coins: s.profile.coins, state: editor });
 }
 
 function reviewEmptyView() {
@@ -319,7 +337,8 @@ function settingsView() {
 
 function render() {
   if (activeLesson) return; // während einer Lektion nicht neu zeichnen
-  const views = { settings: settingsView, review: reviewEmptyView, rewards: rewardsView, shop: shopView, home: homeView };
+  const views = { settings: settingsView, review: reviewEmptyView, rewards: rewardsView, shop: shopView, avatar: avatarView, home: homeView };
+  setLook(lookOf(manager.state.inventory));
   root.innerHTML = shell((views[route] ?? homeView)());
   applyTheme();
   if (scrollToCurrent && route === 'home') {
@@ -473,10 +492,70 @@ async function doBuy(id) {
   }
 }
 
+/** Avatar-Aktionen: Item anprobieren/anziehen, kaufen, ausziehen. */
+async function doAvatar(action, id) {
+  const item = game.shop.items.find((i) => i.id === id);
+  const s = manager.state;
+  switch (action) {
+    case 'avatar-slot':
+      editor.slot = id;
+      editor.previewId = null;
+      return render();
+    case 'avatar-cancel':
+      editor.previewId = null;
+      return render();
+    case 'avatar-item': {
+      if (!item) return;
+      if (!owns(s.inventory, item.id)) {
+        editor.previewId = item.id; // erst anprobieren, dann kaufen
+        return render();
+      }
+      editor.previewId = null;
+      const worn = lookOf(s.inventory)[item.slot] === item.id;
+      let badges = [];
+      await manager.update((d) => {
+        if (worn && item.slot !== 'fur') unequipSlot(d, item.slot);
+        else equipItem(d, item);
+        badges = settle(d, game, Date.now());
+      });
+      announceBadges(badges);
+      return;
+    }
+    case 'avatar-none':
+      editor.previewId = null;
+      await manager.update((d) => void unequipSlot(d, id));
+      return;
+    case 'avatar-buy': {
+      if (!item) return;
+      let result = { ok: false };
+      let badges = [];
+      await manager.update((d) => {
+        const now = Date.now();
+        result = buyAndEquip(d, item);
+        if (result.ok) badges = settle(d, game, now);
+      });
+      if (!result.ok) return toast(result.error);
+      editor.previewId = null;
+      sound('coin');
+      toast(`${item.icon} ${item.title} gekauft und angezogen!`);
+      announceBadges(badges);
+      render();
+    }
+  }
+}
+
+function announceBadges(badges) {
+  for (const a of badges) {
+    toast(`${a.icon} Erfolg: ${a.title} (+${a.reward} 🪙)`);
+    sound('badge');
+  }
+}
+
 root.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || el.tagName === 'INPUT' || el.tagName === 'SELECT') return;
   try {
+    if (el.dataset.action.startsWith('avatar-')) return await doAvatar(el.dataset.action, el.dataset.id);
     switch (el.dataset.action) {
       case 'open-lesson':
         if (el.dataset.state === 'locked') toast('Schließe zuerst die vorherige Lektion ab. 🔒');
@@ -572,9 +651,13 @@ async function start() {
   }
   [audioInfo, persisted] = await Promise.all([detectAudio().catch(() => audioInfo), manager.requestPersistence()]);
   await syncDaily();
-  manager.onChange(render);
+  setLook(lookOf(manager.state.inventory));
+  manager.onChange(() => {
+    setLook(lookOf(manager.state.inventory)); // auch während einer Lektion aktuell halten
+    render();
+  });
 
-  const router = createRouter(['home', 'review', 'rewards', 'shop', 'settings', 'lesson'], (name, param) => {
+  const router = createRouter(['home', 'review', 'rewards', 'shop', 'avatar', 'settings', 'lesson'], (name, param) => {
     if (name !== 'lesson' && name !== 'review') {
       activeLesson?.destroy();
       activeLesson = null;

@@ -13,6 +13,7 @@ export async function loadGameData(fetcher = defaultFetcher, base = 'data/') {
 const KNOWN_METRICS = new Set([
   'lessonsDone', 'perfectLessons', 'streakBest', 'level', 'xp', 'wordsLearned', 'bestCombo',
   'reviewsDone', 'itemsBought', 'coinsEarned', 'questsDone', 'allQuestDays', 'heartsLost',
+  'itemsOwned', 'tracht',
 ]);
 const QUEST_METRICS = new Set(['lessons', 'xp', 'correct', 'perfect', 'combo', 'review']);
 
@@ -39,5 +40,20 @@ export function validateGameData(game) {
   for (const it of game.shop.consumables) {
     if (!it.id || !(it.price > 0) || !it.title) bad(`Shop-Artikel ${it.id}: ungültig`);
   }
+  // Avatar-Items
+  const slotIds = new Set((game.shop.slots ?? []).map((s) => s.id));
+  const itemIds = new Set();
+  for (const it of game.shop.items ?? []) {
+    if (itemIds.has(it.id)) bad(`${it.id}: doppelte Item-ID`);
+    itemIds.add(it.id);
+    if (!slotIds.has(it.slot)) bad(`${it.id}: unbekannter Slot ${it.slot}`);
+    if (!it.title || !it.icon) bad(`${it.id}: Titel/Icon fehlt`);
+    if (!(it.price >= 0)) bad(`${it.id}: Preis ungültig`);
+  }
+  for (const s of game.shop.slots ?? []) {
+    if (!(game.shop.items ?? []).some((i) => i.slot === s.id)) bad(`Slot ${s.id} hat keine Items`);
+  }
+  const fur = (game.shop.items ?? []).find((i) => i.id === 'fur-brown');
+  if (!fur || fur.price !== 0) bad('fur-brown (Standard-Fell) muss existieren und kostenlos sein');
   return problems;
 }
