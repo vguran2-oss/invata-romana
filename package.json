@@ -1,0 +1,10 @@
+{
+  "name": "invata-romana",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rumänisch lernen für Deutschsprachige – Brădut",
+  "scripts": {
+    "test": "node tests/run-node.mjs"
+  }
+}

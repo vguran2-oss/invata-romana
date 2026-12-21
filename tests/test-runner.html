@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests – Brădut</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 1rem auto; padding: 0 1rem; }
+    pre { background: #111; color: #ddd; padding: 1rem; border-radius: 8px; white-space: pre-wrap; }
+    #result { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Tests (Browser, echte IndexedDB)</h1>
+  <p id="result">läuft …</p>
+  <pre id="log"></pre>
+  <script type="module">
+    import { runAll } from './harness.js';
+    import './suite.js';
+    const log = document.getElementById('log');
+    const { failed, passed, total } = await runAll((l) => (log.textContent += l + '\n'));
+    const r = document.getElementById('result');
+    r.textContent = failed.length ? `FEHLER: ${failed.length} von ${total}` : `ALLE ${passed} TESTS BESTANDEN`;
+    document.title = (failed.length ? '✗ ' : '✓ ') + document.title;
+    window.__testResult = { passed, failed: failed.length, total };
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+// Versioniertes Datenschema + Migrationen.
+// Regel: Ein App-Update darf alte Spielstände NIE zurücksetzen, sondern migriert sie.
+// Neue Schema-Version = SCHEMA_VERSION erhöhen + Eintrag in MIGRATIONS ergänzen.
+
+export const SCHEMA_VERSION = 1;
+
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+export function defaultSave(now = Date.now()) {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    meta: { createdAt: now, lastWriteAt: 0, lastBackupAt: 0, writeCount: 0 },
+    profile: {
+      name: '',
+      xp: 0,
+      coins: 0,
+      streak: { current: 0, best: 0, lastDay: null },
+      freezes: 0,
+      hearts: 5,
+      heartsUpdatedAt: now,
+    },
+    settings: { sound: true, theme: 'auto', ttsRate: 0.9 },
+    progress: {}, // { "u01-l1": { status, bestScore, completedAt } }
+    words: {}, // SRS-Karten pro Wort-ID
+    inventory: { owned: [], equipped: {} },
+    quests: {},
+    achievements: {},
+    stats: { days: {} },
+  };
+}
+
+/** Ergänzt fehlende Felder aus den Defaults, ohne vorhandene Werte anzutasten. */
+export function fillDefaults(target, defaults) {
+  for (const key of Object.keys(defaults)) {
+    if (target[key] === undefined) {
+      target[key] = structuredClone(defaults[key]);
+    } else if (isPlainObject(defaults[key]) && isPlainObject(target[key])) {
+      fillDefaults(target[key], defaults[key]);
+    }
+  }
+  return target;
+}
+
+// MIGRATIONS[n] hebt einen Spielstand von Version n-1 auf Version n.
+export const MIGRATIONS = {
+  1: (save) => {
+    // Version 0 = alte/teilweise Daten ohne schemaVersion: Defaults ergänzen.
+    const createdAt = save?.meta?.createdAt ?? Date.now();
+    return fillDefaults(save, defaultSave(createdAt));
+  },
+};
+
+function migrationError(code, message) {
+  const err = new Error(message);
+  err.code = code;
+  return err;
+}
+
+/** Gibt eine NEUE, migrierte Kopie zurück. Wirft bei ungültigen oder zu neuen Daten. */
+export function migrate(input, migrations = MIGRATIONS, target = SCHEMA_VERSION) {
+  if (!isPlainObject(input)) throw migrationError('SAVE_INVALID', 'Spielstand ist kein Objekt.');
+  const save = structuredClone(input);
+  let version = save.schemaVersion ?? 0;
+  if (!Number.isInteger(version) || version < 0) {
+    throw migrationError('SAVE_INVALID', 'Ungültige schemaVersion.');
+  }
+  if (version > target) {
+    throw migrationError(
+      'SAVE_TOO_NEW',
+      `Spielstand stammt aus einer neueren App-Version (${version} > ${target}).`,
+    );
+  }
+  while (version < target) {
+    const step = migrations[version + 1];
+    if (!step) throw migrationError('SAVE_INVALID', `Keine Migration für Version ${version + 1}.`);
+    const result = step(save);
+    if (result && result !== save) Object.assign(save, result);
+    version += 1;
+    save.schemaVersion = version;
+  }
+  return save;
+}
+
+/** Strukturprüfung für importierte Daten. Gibt eine Liste von Problemen zurück (leer = ok). */
+export function validateSave(save) {
+  const problems = [];
+  if (!isPlainObject(save)) return ['Kein Objekt'];
+  if (save.schemaVersion !== SCHEMA_VERSION) problems.push('schemaVersion stimmt nicht');
+  for (const key of ['meta', 'profile', 'settings', 'progress', 'words', 'inventory', 'quests', 'achievements', 'stats']) {
+    if (!isPlainObject(save[key])) problems.push(`Feld "${key}" fehlt oder ist ungültig`);
+  }
+  if (isPlainObject(save.profile)) {
+    for (const key of ['xp', 'coins', 'hearts', 'freezes']) {
+      if (typeof save.profile[key] !== 'number' || !Number.isFinite(save.profile[key]) || save.profile[key] < 0) {
+        problems.push(`profile.${key} ist keine gültige Zahl`);
+      }
+    }
+  }
+  if (isPlainObject(save.meta) && typeof save.meta.lastWriteAt !== 'number') {
+    problems.push('meta.lastWriteAt fehlt');
+  }
+  if (isPlainObject(save.inventory) && !Array.isArray(save.inventory.owned)) {
+    problems.push('inventory.owned ist keine Liste');
+  }
+  return problems;
+}
