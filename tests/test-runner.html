@@ -17,6 +17,7 @@
   <script type="module">
     import { runAll } from './harness.js';
     import './suite.js';
+    import './answer-srs-suite.js';
     const log = document.getElementById('log');
     const { failed, passed, total } = await runAll((l) => (log.textContent += l + '\n'));
     const r = document.getElementById('result');
