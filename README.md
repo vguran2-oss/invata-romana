@@ -2,6 +2,8 @@
 
 Spielerische Web-App für Deutschsprachige: Rumänisch von A0 bis B1. Reines HTML/CSS/JavaScript (ES-Module), kein Build-Schritt, läuft direkt auf GitHub Pages und als installierbare PWA.
 
+**Live:** <https://vguran2-oss.github.io/invata-romana/>
+
 > Status: **Phase 1** (Grundgerüst + Speichersystem). Lektionen folgen in Phase 2.
 
 ## Installation / lokal starten
