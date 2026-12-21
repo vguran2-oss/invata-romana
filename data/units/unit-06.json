@@ -1,0 +1,141 @@
+{
+  "id": "u06",
+  "title": "Verben: sein, haben, Präsens",
+  "emoji": "🏃",
+  "topic": "verben",
+  "goal": "Du konjugierst a fi und a avea, bildest das Präsens regelmäßiger Verben und verneinst mit nu.",
+  "tip": {
+    "title": "Die Endung zeigt die Person",
+    "html": "<p>Im Rumänischen verrät die <strong>Verbendung</strong>, wer handelt. Deshalb lässt man das Personalpronomen meist weg: <em>Vorbesc românește</em> (Ich spreche Rumänisch). Verneint wird mit <strong>nu</strong> vor dem Verb.</p>"
+  },
+  "words": [
+    { "id": "u06-w01", "ro": "el", "de": ["er"], "visual": "👨" },
+    { "id": "u06-w02", "ro": "ea", "de": ["sie (Singular)", "sie"], "visual": "👩" },
+    { "id": "u06-w03", "ro": "noi", "de": ["wir"], "visual": "👫" },
+    { "id": "u06-w04", "ro": "voi", "de": ["ihr"], "visual": "👥" },
+    { "id": "u06-w05", "ro": "ei", "de": ["sie (Plural, männlich)", "sie"], "visual": "👬" },
+    { "id": "u06-w06", "ro": "ele", "de": ["sie (Plural, weiblich)", "sie"], "visual": "👭" },
+    { "id": "u06-w07", "ro": "sunt", "de": ["ich bin", "sie sind"], "visual": "🙋" },
+    { "id": "u06-w08", "ro": "ești", "de": ["du bist"], "visual": "👉" },
+    { "id": "u06-w09", "ro": "este", "de": ["er ist", "sie ist", "es ist"], "visual": "👤" },
+    { "id": "u06-w10", "ro": "suntem", "de": ["wir sind"], "visual": "👫" },
+    { "id": "u06-w11", "ro": "sunteți", "de": ["ihr seid", "Sie sind"], "visual": "👥" },
+    { "id": "u06-w12", "ro": "am", "de": ["ich habe"], "visual": "🤲" },
+    { "id": "u06-w13", "ro": "ai", "de": ["du hast"], "visual": "🤲" },
+    { "id": "u06-w14", "ro": "are", "de": ["er hat", "sie hat", "es hat"], "visual": "🤲" },
+    { "id": "u06-w15", "ro": "avem", "de": ["wir haben"], "visual": "🤲" },
+    { "id": "u06-w16", "ro": "aveți", "de": ["ihr habt", "Sie haben"], "visual": "🤲" },
+    { "id": "u06-w17", "ro": "au", "de": ["sie haben"], "visual": "🤲" },
+    { "id": "u06-w18", "ro": "a lucra", "de": ["arbeiten"], "visual": "💼" },
+    { "id": "u06-w19", "ro": "a învăța", "de": ["lernen"], "visual": "🎓" },
+    { "id": "u06-w20", "ro": "a vorbi", "de": ["sprechen", "reden"], "visual": "🗣️" },
+    { "id": "u06-w21", "ro": "a citi", "de": ["lesen"], "visual": "📖" },
+    { "id": "u06-w22", "ro": "a scrie", "de": ["schreiben"], "visual": "✍️" },
+    { "id": "u06-w23", "ro": "a mânca", "de": ["essen"], "visual": "🍽️" },
+    { "id": "u06-w24", "ro": "și", "de": ["und"], "visual": "➕" },
+    { "id": "u06-w25", "ro": "dar", "de": ["aber"], "visual": "↔️" },
+    { "id": "u06-w26", "ro": "sau", "de": ["oder"], "visual": "🔀" },
+    { "id": "u06-w27", "ro": "foarte", "de": ["sehr"], "visual": "⭐" },
+    { "id": "u06-w28", "ro": "acum", "de": ["jetzt"], "visual": "⏰" },
+    { "id": "u06-w29", "ro": "mereu", "de": ["immer"], "visual": "♾️" }
+  ],
+  "sentences": [
+    { "id": "u06-s01", "ro": "Eu sunt din Austria.", "de": ["Ich bin aus Österreich.", "Ich komme aus Österreich."] },
+    { "id": "u06-s02", "ro": "Tu ești din Germania.", "de": ["Du bist aus Deutschland.", "Du kommst aus Deutschland."] },
+    { "id": "u06-s03", "ro": "Ea este din România.", "de": ["Sie ist aus Rumänien.", "Sie kommt aus Rumänien."] },
+    { "id": "u06-s04", "ro": "Noi suntem prieteni.", "de": ["Wir sind Freunde."] },
+    { "id": "u06-s05", "ro": "Voi sunteți copii.", "de": ["Ihr seid Kinder."] },
+    { "id": "u06-s06", "ro": "Ei sunt din Austria.", "de": ["Sie sind aus Österreich.", "Sie kommen aus Österreich."] },
+    { "id": "u06-s07", "ro": "Am un frate.", "de": ["Ich habe einen Bruder."] },
+    { "id": "u06-s08", "ro": "Ai o soră?", "de": ["Hast du eine Schwester?"] },
+    { "id": "u06-s09", "ro": "Ea are o casă.", "de": ["Sie hat ein Haus."] },
+    { "id": "u06-s10", "ro": "Avem o masă.", "de": ["Wir haben einen Tisch."] },
+    { "id": "u06-s11", "ro": "Aveți un telefon?", "de": ["Haben Sie ein Telefon?", "Habt ihr ein Telefon?"] },
+    { "id": "u06-s12", "ro": "Eu lucrez.", "de": ["Ich arbeite."] },
+    { "id": "u06-s13", "ro": "Tu înveți românește.", "de": ["Du lernst Rumänisch."] },
+    { "id": "u06-s14", "ro": "Ea citește o carte.", "de": ["Sie liest ein Buch."] },
+    { "id": "u06-s15", "ro": "Noi vorbim germană.", "de": ["Wir sprechen Deutsch."] },
+    { "id": "u06-s16", "ro": "Eu mănânc pâine.", "de": ["Ich esse Brot."] },
+    { "id": "u06-s17", "ro": "Ei scriu.", "de": ["Sie schreiben."] },
+    { "id": "u06-s18", "ro": "Eu nu lucrez acum.", "de": ["Ich arbeite jetzt nicht."] },
+    { "id": "u06-s19", "ro": "Nu avem o casă.", "de": ["Wir haben kein Haus."] },
+    { "id": "u06-s20", "ro": "Ea vorbește foarte bine.", "de": ["Sie spricht sehr gut."] },
+    { "id": "u06-s21", "ro": "Lucrezi sau înveți?", "de": ["Arbeitest du oder lernst du?"] },
+    { "id": "u06-s22", "ro": "Învăț mereu.", "de": ["Ich lerne immer."] },
+    { "id": "u06-s23", "ro": "Nu sunt acasă acum.", "de": ["Ich bin jetzt nicht zu Hause."] }
+  ],
+  "lessons": [
+    {
+      "id": "u06-l1",
+      "title": "Personalpronomen",
+      "tip": {
+        "title": "ich, du, er, sie, es …",
+        "html": "<table class=\"tip-table\"><tr><td>eu</td><td>ich</td><td>noi</td><td>wir</td></tr><tr><td>tu</td><td>du</td><td>voi</td><td>ihr</td></tr><tr><td>el / ea</td><td>er / sie</td><td>ei / ele</td><td>sie (m / f)</td></tr></table><p>Höflich sagst du <em>dumneavoastră</em> (Sie). Die Pronomen brauchst du meist nur zur Betonung.</p>"
+      },
+      "words": ["u02-w12", "u02-w13", "u06-w01", "u06-w02", "u06-w03", "u06-w04"],
+      "quiz": [
+        { "q": "Wie sagst du „wir“?", "options": ["noi", "voi", "ei", "eu"], "answer": "noi", "explain": "noi = wir, voi = ihr." }
+      ]
+    },
+    {
+      "id": "u06-l2",
+      "title": "a fi – sein",
+      "tip": {
+        "title": "Das wichtigste Verb: a fi",
+        "html": "<table class=\"tip-table\"><tr><td>eu <strong>sunt</strong></td><td>noi <strong>suntem</strong></td></tr><tr><td>tu <strong>ești</strong></td><td>voi <strong>sunteți</strong></td></tr><tr><td>el/ea <strong>este</strong></td><td>ei/ele <strong>sunt</strong></td></tr></table><p>Auch <em>dumneavoastră sunteți</em> (Sie sind). Beachte <strong>ș</strong> in <em>ești</em>: ein sch-Laut.</p>"
+      },
+      "words": ["u06-w05", "u06-w06", "u06-w07", "u06-w08", "u06-w09", "u06-w10", "u06-w11"],
+      "sentences": ["u06-s01", "u06-s02", "u06-s03", "u06-s04", "u06-s05", "u06-s06"],
+      "gaps": [
+        { "ro": "Eu ___ din Germania.", "de": "Ich bin aus Deutschland.", "answer": ["sunt"], "options": ["sunt", "ești", "este", "suntem"] },
+        { "ro": "Noi ___ prieteni.", "de": "Wir sind Freunde.", "answer": ["suntem"], "options": ["sunt", "ești", "este", "suntem"] },
+        { "ro": "Tu ___ din Austria.", "de": "Du bist aus Österreich.", "answer": ["ești"], "options": ["sunt", "ești", "este", "sunteți"] }
+      ]
+    },
+    {
+      "id": "u06-l3",
+      "title": "a avea – haben",
+      "tip": {
+        "title": "a avea",
+        "html": "<table class=\"tip-table\"><tr><td>eu <strong>am</strong></td><td>noi <strong>avem</strong></td></tr><tr><td>tu <strong>ai</strong></td><td>voi <strong>aveți</strong></td></tr><tr><td>el/ea <strong>are</strong></td><td>ei/ele <strong>au</strong></td></tr></table><p><em>a avea</em> brauchst du auch für die Vergangenheit (Unit 10).</p>"
+      },
+      "words": ["u06-w12", "u06-w13", "u06-w14", "u06-w15", "u06-w16", "u06-w17"],
+      "sentences": ["u06-s07", "u06-s08", "u06-s09", "u06-s10", "u06-s11"],
+      "gaps": [
+        { "ro": "Eu ___ o carte.", "de": "Ich habe ein Buch.", "answer": ["am"], "options": ["am", "ai", "are", "avem"] },
+        { "ro": "Ea ___ o casă.", "de": "Sie hat ein Haus.", "answer": ["are"], "options": ["am", "ai", "are", "au"] },
+        { "ro": "Noi ___ un copil.", "de": "Wir haben ein Kind.", "answer": ["avem"], "options": ["am", "avem", "aveți", "au"] }
+      ]
+    },
+    {
+      "id": "u06-l4",
+      "title": "Regelmäßige Verben",
+      "tip": {
+        "title": "Präsens: lucra, vorbi, scrie",
+        "html": "<table class=\"tip-table\"><tr><th></th><th>a lucra</th><th>a vorbi</th><th>a scrie</th></tr><tr><td>eu</td><td>lucrez</td><td>vorbesc</td><td>scriu</td></tr><tr><td>tu</td><td>lucrezi</td><td>vorbești</td><td>scrii</td></tr><tr><td>el/ea</td><td>lucrează</td><td>vorbește</td><td>scrie</td></tr><tr><td>noi</td><td>lucrăm</td><td>vorbim</td><td>scriem</td></tr><tr><td>voi</td><td>lucrați</td><td>vorbiți</td><td>scrieți</td></tr><tr><td>ei/ele</td><td>lucrează</td><td>vorbesc</td><td>scriu</td></tr></table><p>So wie <em>a vorbi</em> geht auch <em>a citi</em> (citesc, citești, citește …).</p>"
+      },
+      "words": ["u06-w18", "u06-w19", "u06-w20", "u06-w21", "u06-w22", "u06-w23"],
+      "sentences": ["u06-s12", "u06-s13", "u06-s14", "u06-s15", "u06-s16", "u06-s17"],
+      "gaps": [
+        { "ro": "Eu ___ românește.", "de": "Ich spreche Rumänisch.", "answer": ["vorbesc"], "options": ["vorbesc", "vorbești", "vorbește", "vorbim"] },
+        { "ro": "Tu ___ o carte.", "de": "Du liest ein Buch.", "answer": ["citești"], "options": ["citesc", "citești", "citește", "citim"] },
+        { "ro": "Noi ___ pâine.", "de": "Wir essen Brot.", "answer": ["mâncăm"], "options": ["mănânc", "mănânci", "mănâncă", "mâncăm"] }
+      ]
+    },
+    {
+      "id": "u06-l5",
+      "title": "Verneinung und Verbindungen",
+      "tip": {
+        "title": "nu, și, dar, sau",
+        "html": "<p>Die Verneinung steht <strong>vor</strong> dem Verb: <em>Nu lucrez</em> (Ich arbeite nicht), <em>Nu avem o casă</em> (Wir haben kein Haus). Eine Frage erkennst du oft nur an der Satzmelodie: <em>Lucrezi?</em> Mit <em>și</em> (und), <em>dar</em> (aber) und <em>sau</em> (oder) verbindest du Sätze.</p>"
+      },
+      "words": ["u06-w24", "u06-w25", "u06-w26", "u06-w27", "u06-w28", "u06-w29"],
+      "sentences": ["u06-s18", "u06-s19", "u06-s20", "u06-s21", "u06-s22", "u06-s23"],
+      "gaps": [
+        { "ro": "Eu ___ lucrez.", "de": "Ich arbeite nicht.", "answer": ["nu"], "options": ["nu", "și", "dar", "sau"] },
+        { "ro": "Ea vorbește ___ bine.", "de": "Sie spricht sehr gut.", "answer": ["foarte"], "options": ["foarte", "acum", "mereu", "sau"] }
+      ]
+    },
+    { "id": "u06-test", "title": "Abschlusstest: Verben", "test": true }
+  ]
+}

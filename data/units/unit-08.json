@@ -1,0 +1,127 @@
+{
+  "id": "u08",
+  "title": "Adjektive und Übereinstimmung",
+  "emoji": "🎨",
+  "topic": "adjektive",
+  "goal": "Du beschreibst Dinge und Personen und passt das Adjektiv an Genus und Zahl an.",
+  "tip": {
+    "title": "Das Adjektiv steht hinten und passt sich an",
+    "html": "<p>Das Adjektiv steht meist <strong>nach</strong> dem Nomen und richtet sich nach <strong>Genus und Zahl</strong>: <em>un băiat mic</em>, <em>o fată mică</em>, <em>doi băieți mici</em>, <em>două fete mici</em>. Manche Adjektive (<em>mare, verde</em>) bleiben im Singular gleich.</p>"
+  },
+  "words": [
+    { "id": "u08-w01", "ro": "mare", "de": ["groß"], "visual": "🐘" },
+    { "id": "u08-w02", "ro": "mic", "de": ["klein (männlich)", "klein"], "visual": "🐭" },
+    { "id": "u08-w03", "ro": "frumos", "de": ["schön (männlich)", "schön"], "visual": "🌸" },
+    { "id": "u08-w04", "ro": "bun", "de": ["gut (männlich)", "gut"], "visual": "👍" },
+    { "id": "u08-w05", "ro": "nou", "de": ["neu (männlich)", "neu"], "visual": "✨" },
+    { "id": "u08-w06", "ro": "vechi", "de": ["alt (männlich)", "alt"], "visual": "🏚️" },
+    { "id": "u08-w07", "ro": "mică", "de": ["klein (weiblich)", "klein"], "visual": "🐭" },
+    { "id": "u08-w08", "ro": "frumoasă", "de": ["schön (weiblich)", "schön"], "visual": "🌸" },
+    { "id": "u08-w09", "ro": "bună", "de": ["gut (weiblich)", "gut"], "visual": "👍" },
+    { "id": "u08-w10", "ro": "nouă", "de": ["neu (weiblich)", "neu"], "visual": "✨" },
+    { "id": "u08-w11", "ro": "veche", "de": ["alt (weiblich)", "alt"], "visual": "🏚️" },
+    { "id": "u08-w12", "ro": "tânără", "de": ["jung (weiblich)", "jung"], "visual": "🧒" },
+    { "id": "u08-w13", "ro": "mari", "de": ["groß (Plural)", "groß"], "visual": "🐘" },
+    { "id": "u08-w14", "ro": "mici", "de": ["klein (Plural, männlich)", "klein"], "visual": "🐭" },
+    { "id": "u08-w15", "ro": "frumoși", "de": ["schön (Plural, männlich)", "schön"], "visual": "🌸" },
+    { "id": "u08-w16", "ro": "frumoase", "de": ["schön (Plural, weiblich)", "schön"], "visual": "🌸" },
+    { "id": "u08-w17", "ro": "buni", "de": ["gut (Plural, männlich)", "gut"], "visual": "👍" },
+    { "id": "u08-w18", "ro": "bune", "de": ["gut (Plural, weiblich)", "gut"], "visual": "👍" },
+    { "id": "u08-w19", "ro": "roșu", "de": ["rot"], "visual": "🔴" },
+    { "id": "u08-w20", "ro": "albastru", "de": ["blau"], "visual": "🔵" },
+    { "id": "u08-w21", "ro": "galben", "de": ["gelb"], "visual": "🟡" },
+    { "id": "u08-w22", "ro": "verde", "de": ["grün"], "visual": "🟢" },
+    { "id": "u08-w23", "ro": "alb", "de": ["weiß"], "visual": "⚪" },
+    { "id": "u08-w24", "ro": "negru", "de": ["schwarz"], "visual": "⚫" },
+    { "id": "u08-w25", "ro": "mașină", "de": ["das Auto", "Auto", "der Wagen"], "visual": "🚗" },
+    { "id": "u08-w26", "ro": "grădină", "de": ["der Garten", "Garten"], "visual": "🏡" },
+    { "id": "u08-w27", "ro": "floare", "de": ["die Blume", "Blume"], "visual": "🌼" },
+    { "id": "u08-w28", "ro": "pisică", "de": ["die Katze", "Katze"], "visual": "🐱" }
+  ],
+  "sentences": [
+    { "id": "u08-s01", "ro": "Casa este mare.", "de": ["Das Haus ist groß."] },
+    { "id": "u08-s02", "ro": "Fata este frumoasă.", "de": ["Das Mädchen ist schön."] },
+    { "id": "u08-s03", "ro": "Băiatul este mic.", "de": ["Der Junge ist klein."] },
+    { "id": "u08-s04", "ro": "Copiii sunt buni.", "de": ["Die Kinder sind gut.", "Die Kinder sind brav."] },
+    { "id": "u08-s05", "ro": "Mașina este roșie.", "de": ["Das Auto ist rot."] },
+    { "id": "u08-s06", "ro": "Grădina este mare.", "de": ["Der Garten ist groß."] },
+    { "id": "u08-s07", "ro": "Pisica este neagră.", "de": ["Die Katze ist schwarz."] },
+    { "id": "u08-s08", "ro": "Floarea este galbenă.", "de": ["Die Blume ist gelb."] },
+    { "id": "u08-s09", "ro": "Câinele este mic.", "de": ["Der Hund ist klein."] },
+    { "id": "u08-s10", "ro": "Casa este veche.", "de": ["Das Haus ist alt."] },
+    { "id": "u08-s11", "ro": "Cărțile sunt noi.", "de": ["Die Bücher sind neu."] }
+  ],
+  "lessons": [
+    {
+      "id": "u08-l1",
+      "title": "Adjektive (männlich)",
+      "tip": {
+        "title": "Erste Adjektive",
+        "html": "<p><em>mare</em> (groß), <em>mic</em> (klein), <em>frumos</em> (schön), <em>bun</em> (gut), <em>nou</em> (neu), <em>vechi</em> (alt). Das Adjektiv folgt dem Nomen: <em>un băiat bun</em>. Mit <em>este</em> bildest du einfache Sätze: <em>Băiatul este mic.</em></p>"
+      },
+      "words": ["u08-w01", "u08-w02", "u08-w03", "u08-w04", "u08-w05", "u08-w06"],
+      "sentences": ["u08-s01", "u08-s03", "u08-s09"],
+      "gaps": [
+        { "ro": "Băiatul este ___.", "de": "Der Junge ist gut.", "answer": ["bun"], "options": ["bun", "bună", "buni", "bune"] }
+      ]
+    },
+    {
+      "id": "u08-l2",
+      "title": "Adjektive (weiblich)",
+      "tip": {
+        "title": "Weibliche Formen",
+        "html": "<p>Bei weiblichen Nomen endet das Adjektiv meist auf <strong>-ă</strong>: <em>mic → mică</em>, <em>bun → bună</em>, <em>nou → nouă</em>, <em>frumos → frumoasă</em> (Lautwechsel o → oa!), <em>tânăr → tânără</em>. Und <em>vechi → veche</em>.</p>"
+      },
+      "words": ["u08-w07", "u08-w08", "u08-w09", "u08-w10", "u08-w11", "u08-w12"],
+      "sentences": ["u08-s02", "u08-s10"],
+      "gaps": [
+        { "ro": "Fata este ___.", "de": "Das Mädchen ist schön.", "answer": ["frumoasă"], "options": ["frumos", "frumoasă", "frumoși", "frumoase"] },
+        { "ro": "Casa este ___.", "de": "Das Haus ist alt.", "answer": ["veche"], "options": ["vechi", "veche", "vechea", "vechii"] }
+      ]
+    },
+    {
+      "id": "u08-l3",
+      "title": "Adjektive im Plural",
+      "tip": {
+        "title": "Plural: -i und -e",
+        "html": "<p>Männlicher Plural auf <strong>-i</strong>: <em>buni, mici, frumoși</em>. Weiblicher (und sächlicher) Plural auf <strong>-e</strong>: <em>bune, frumoase</em>. <em>mare</em> wird zu <em>mari</em>. <em>nou</em> hat im Plural immer <em>noi</em> (Achtung: gleich wie „wir“).</p>"
+      },
+      "words": ["u08-w13", "u08-w14", "u08-w15", "u08-w16", "u08-w17", "u08-w18"],
+      "sentences": ["u08-s04", "u08-s11"],
+      "gaps": [
+        { "ro": "Copiii sunt ___.", "de": "Die Kinder sind gut.", "answer": ["buni"], "options": ["bun", "buni", "bună", "bune"] },
+        { "ro": "Fetele sunt ___.", "de": "Die Mädchen sind schön.", "answer": ["frumoase"], "options": ["frumos", "frumoși", "frumoasă", "frumoase"] }
+      ]
+    },
+    {
+      "id": "u08-l4",
+      "title": "Farben",
+      "tip": {
+        "title": "Die Farben",
+        "html": "<p><em>roșu, albastru, galben, verde, alb, negru</em>. Weiblich: <em>roșie, albastră, galbenă, verde, albă, neagră</em> (<em>negru → neagră</em> mit Lautwechsel). 🇷🇴 Die rumänische Flagge ist ein <strong>Tricolor</strong>: <em>albastru, galben, roșu</em> (blau, gelb, rot) in senkrechten Streifen.</p>"
+      },
+      "words": ["u08-w19", "u08-w20", "u08-w21", "u08-w22", "u08-w23", "u08-w24"],
+      "quiz": [
+        { "q": "Welche Farbe hat der mittlere Streifen der rumänischen Flagge?", "options": ["galben", "roșu", "albastru", "verde"], "answer": "galben", "explain": "Blau – Gelb – Rot, von links nach rechts." }
+      ],
+      "gaps": [
+        { "ro": "albastru, galben și ___", "de": "blau, gelb und rot (die Flagge Rumäniens)", "answer": ["roșu"], "options": ["roșu", "verde", "alb", "negru"] }
+      ]
+    },
+    {
+      "id": "u08-l5",
+      "title": "Dinge beschreiben",
+      "tip": {
+        "title": "Im ganzen Satz",
+        "html": "<p>Jetzt kombinierst du: <em>Mașina este roșie</em> (<em>mașină</em> ist feminin, also <em>roșie</em>), <em>Pisica este neagră</em>, <em>Câinele este mic</em> (männlich). Immer zuerst das Genus des Nomens prüfen!</p>"
+      },
+      "words": ["u08-w25", "u08-w26", "u08-w27", "u08-w28", "u01-w04"],
+      "sentences": ["u08-s05", "u08-s06", "u08-s07", "u08-s08", "u08-s09", "u08-s10"],
+      "gaps": [
+        { "ro": "Pisica este ___.", "de": "Die Katze ist schwarz.", "answer": ["neagră"], "options": ["negru", "neagră", "negri", "negre"] },
+        { "ro": "Floarea este ___.", "de": "Die Blume ist gelb.", "answer": ["galbenă"], "options": ["galben", "galbenă", "galbeni", "galbene"] }
+      ]
+    },
+    { "id": "u08-test", "title": "Abschlusstest: Adjektive", "test": true }
+  ]
+}

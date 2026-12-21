@@ -79,6 +79,8 @@ function translateWord(word, dir, rng) {
     visual: word.visual,
     speak: toRo ? null : word.ro,
     accepted: toRo ? [word.ro] : word.de,
+    // Wörter mit strict: Sonderzeichen gehören zur Grammatik (casa ≠ casă) – kein „fast richtig“
+    strict: toRo && !!word.strict,
     wordIds: [word.id],
   };
 }

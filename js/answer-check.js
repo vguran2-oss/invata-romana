@@ -24,6 +24,13 @@ export function fold(text, lang = 'ro') {
   return s;
 }
 
+const DE_ARTICLE = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+/;
+
+/** Entfernt einen führenden deutschen Artikel (Eingabe bereits normalisiert). */
+export function stripGermanArticle(text) {
+  return text.replace(DE_ARTICLE, '');
+}
+
 export function levenshtein(a, b) {
   if (a === b) return 0;
   if (!a.length) return b.length;
@@ -72,9 +79,22 @@ export function checkAnswer(input, accepted, opts = {}) {
     }
   }
 
+  // Deutsch: Artikel weggelassen ("Junge" statt "der Junge") = fast richtig, mit Hinweis auf den Artikel.
+  if (lang === 'de' && !opts.strict) {
+    for (const a of list) {
+      const bare = stripGermanArticle(normalize(a));
+      if (bare !== normalize(a) && fold(bare, 'de') === f) {
+        return { result: 'almost', expected: a, hint: `Fast richtig – mit Artikel: ${a}` };
+      }
+    }
+  }
+
   if (!opts.strict) {
     let best = null;
+    const inArticle = lang === 'de' ? (n.match(DE_ARTICLE)?.[1] ?? '') : '';
     for (const a of list) {
+      // Ein anderer deutscher Artikel ist ein echter Fehler (der/die/das), kein Tippfehler.
+      if (lang === 'de' && (normalize(a).match(DE_ARTICLE)?.[1] ?? '') !== inArticle) continue;
       const fa = fold(a, lang);
       const d = levenshtein(f, fa);
       if (d <= typoTolerance(fa.length) && (!best || d < best.d)) best = { a, d };

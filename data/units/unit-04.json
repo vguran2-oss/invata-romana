@@ -1,0 +1,123 @@
+{
+  "id": "u04",
+  "title": "Substantive: Genus und Plural",
+  "emoji": "🧩",
+  "topic": "substantive",
+  "goal": "Du erkennst männliche, weibliche und sächliche Substantive und bildest den Plural.",
+  "tip": {
+    "title": "Drei Genera: maskulin, feminin, neutral",
+    "html": "<p>Rumänisch hat wie Deutsch drei Genera. Das <strong>Neutrum</strong> ist besonders: Im Singular verhält es sich wie ein Maskulinum, im Plural wie ein Femininum.</p><p><em>un scaun</em> (ein Stuhl) – <em>două scaune</em> (zwei Stühle).</p>"
+  },
+  "words": [
+    { "id": "u04-w01", "ro": "fată", "de": ["das Mädchen", "Mädchen"], "visual": "👧" },
+    { "id": "u04-w02", "ro": "bărbat", "de": ["der Mann", "Mann"], "visual": "👨" },
+    { "id": "u04-w03", "ro": "femeie", "de": ["die Frau", "Frau"], "visual": "👩" },
+    { "id": "u04-w04", "ro": "copil", "de": ["das Kind", "Kind"], "visual": "🧒" },
+    { "id": "u04-w05", "ro": "prieten", "de": ["der Freund", "Freund"], "visual": "🧑" },
+    { "id": "u04-w06", "ro": "prietenă", "de": ["die Freundin", "Freundin"], "visual": "👭" },
+    { "id": "u04-w07", "ro": "frate", "de": ["der Bruder", "Bruder"], "visual": "👦" },
+    { "id": "u04-w08", "ro": "soră", "de": ["die Schwester", "Schwester"], "visual": "👧" },
+    { "id": "u04-w09", "ro": "tată", "de": ["der Vater", "Vater", "Papa"], "visual": "👨‍👧" },
+    { "id": "u04-w10", "ro": "om", "de": ["der Mensch", "Mensch"], "visual": "🧍" },
+    { "id": "u04-w11", "ro": "scaun", "de": ["der Stuhl", "Stuhl"], "visual": "🪑" },
+    { "id": "u04-w12", "ro": "pahar", "de": ["das Glas", "Glas"], "visual": "🥛" },
+    { "id": "u04-w13", "ro": "telefon", "de": ["das Telefon", "Telefon", "Handy"], "visual": "📱" },
+    { "id": "u04-w14", "ro": "tren", "de": ["der Zug", "Zug"], "visual": "🚆" },
+    { "id": "u04-w15", "ro": "oraș", "de": ["die Stadt", "Stadt"], "visual": "🏙️" },
+    { "id": "u04-w16", "ro": "nume", "de": ["der Name", "Name"], "visual": "🏷️" },
+    { "id": "u04-w17", "ro": "băieți", "de": ["die Jungen", "Jungen"], "visual": "👦" },
+    { "id": "u04-w18", "ro": "copii", "de": ["die Kinder", "Kinder"], "visual": "🧒" },
+    { "id": "u04-w19", "ro": "prieteni", "de": ["die Freunde", "Freunde"], "visual": "🧑" },
+    { "id": "u04-w20", "ro": "frați", "de": ["die Brüder", "Brüder"], "visual": "👦" },
+    { "id": "u04-w21", "ro": "scaune", "de": ["die Stühle", "Stühle"], "visual": "🪑" },
+    { "id": "u04-w22", "ro": "pahare", "de": ["die Gläser", "Gläser"], "visual": "🥛" },
+    { "id": "u04-w23", "ro": "masă", "de": ["der Tisch", "Tisch"], "visual": "🪵" },
+    { "id": "u04-w24", "ro": "mese", "de": ["die Tische", "Tische"], "visual": "🪵" },
+    { "id": "u04-w25", "ro": "case", "de": ["die Häuser", "Häuser"], "visual": "🏘️" },
+    { "id": "u04-w26", "ro": "cărți", "de": ["die Bücher", "Bücher"], "visual": "📚" },
+    { "id": "u04-w27", "ro": "fete", "de": ["die Mädchen", "Mädchen"], "visual": "👧" },
+    { "id": "u04-w28", "ro": "femei", "de": ["die Frauen", "Frauen"], "visual": "👩" },
+    { "id": "u04-w29", "ro": "surori", "de": ["die Schwestern", "Schwestern"], "visual": "👧" }
+  ],
+  "sentences": [
+    { "id": "u04-s01", "ro": "Acesta este un băiat.", "de": ["Das ist ein Junge.", "Dies ist ein Junge."] },
+    { "id": "u04-s02", "ro": "Aceasta este o fată.", "de": ["Das ist ein Mädchen.", "Dies ist ein Mädchen."] },
+    { "id": "u04-s03", "ro": "Acesta este un scaun.", "de": ["Das ist ein Stuhl.", "Dies ist ein Stuhl."] },
+    { "id": "u04-s04", "ro": "Aceștia sunt copii.", "de": ["Das sind Kinder.", "Dies sind Kinder."] },
+    { "id": "u04-s05", "ro": "Acestea sunt scaune.", "de": ["Das sind Stühle.", "Dies sind Stühle."] },
+    { "id": "u04-s06", "ro": "Acestea sunt mese.", "de": ["Das sind Tische.", "Dies sind Tische."] }
+  ],
+  "lessons": [
+    {
+      "id": "u04-l1",
+      "title": "Maskulin und feminin",
+      "tip": {
+        "title": "Männlich oder weiblich?",
+        "html": "<ul><li><strong>Maskulin</strong>: meist auf Konsonant (<em>băiat, bărbat, copil</em>).</li><li><strong>Feminin</strong>: meist auf <em>-ă</em> oder <em>-e</em> (<em>fată, femeie</em>).</li></ul><p>Zum Zeigen: <em>acesta</em> (männlich) und <em>aceasta</em> (weiblich) = „dieser / diese“. <strong>Acesta este un băiat. Aceasta este o fată.</strong></p>"
+      },
+      "words": ["u01-w22", "u04-w01", "u04-w02", "u04-w03", "u04-w04", "u04-w05"],
+      "sentences": ["u04-s01", "u04-s02"],
+      "quiz": [
+        { "q": "Welches Genus hat „fată“ (Mädchen)?", "options": ["feminin", "maskulin", "neutral"], "answer": "feminin", "explain": "Wörter auf -ă sind meist feminin." },
+        { "q": "Auf welche Endungen enden weibliche Nomen oft?", "options": ["-ă oder -e", "-ul", "-ii", "-i"], "answer": "-ă oder -e", "explain": "Das ist die Faustregel für feminine Nomen." }
+      ]
+    },
+    {
+      "id": "u04-l2",
+      "title": "Familie und Freunde",
+      "tip": {
+        "title": "Achtung, Ausnahmen!",
+        "html": "<p>Die Endung verrät nicht immer das Genus: <strong>tată</strong> (Vater) endet auf <em>-ă</em> und <strong>frate</strong> (Bruder) auf <em>-e</em>, beide sind aber <strong>männlich</strong>, weil das natürliche Geschlecht gilt. Aus <em>prieten</em> (Freund) wird <em>prietenă</em> (Freundin).</p>"
+      },
+      "words": ["u04-w06", "u04-w07", "u04-w08", "u04-w09", "u01-w01", "u04-w10"],
+      "quiz": [
+        { "q": "Wie heißt die Freundin?", "options": ["prietenă", "prieteni", "prietenul", "prietene"], "answer": "prietenă", "explain": "prieten (m) → prietenă (f)." },
+        { "q": "„tată“ endet auf -ă. Welches Genus hat es?", "options": ["maskulin", "feminin", "neutral"], "answer": "maskulin", "explain": "Ein Vater ist männlich, obwohl das Wort auf -ă endet." }
+      ]
+    },
+    {
+      "id": "u04-l3",
+      "title": "Das Neutrum",
+      "tip": {
+        "title": "Neutrum: halb männlich, halb weiblich",
+        "html": "<p>Dinge sind oft <strong>neutral</strong> (<em>scaun, pahar, telefon, tren, oraș, nume</em>). Im Singular benutzt du die <strong>männlichen</strong> Formen (<em>un scaun</em>), im Plural die <strong>weiblichen</strong> (<em>două scaune</em>).</p>"
+      },
+      "words": ["u04-w11", "u04-w12", "u04-w13", "u04-w14", "u04-w15", "u04-w16"],
+      "sentences": ["u04-s03"],
+      "quiz": [
+        { "q": "Wie verhält sich das Neutrum?", "options": ["Singular wie maskulin, Plural wie feminin", "Singular wie feminin, Plural wie maskulin", "Immer wie maskulin", "Immer wie feminin"], "answer": "Singular wie maskulin, Plural wie feminin", "explain": "Darum heißt es: un scaun – două scaune." }
+      ]
+    },
+    {
+      "id": "u04-l4",
+      "title": "Plural: männlich und sächlich",
+      "tip": {
+        "title": "Plural bei m und n",
+        "html": "<ul><li>Maskulin: meist <em>-i</em>: <em>prieten → prieteni</em>, <em>frate → frați</em>, <em>bărbat → bărbați</em>, <em>copil → copii</em>, <em>băiat → băieți</em>.</li><li>Neutrum: <em>-e</em>, <em>-uri</em> oder <em>-oare</em>: <em>scaun → scaune</em>, <em>pahar → pahare</em>, <em>telefon → telefoane</em>, <em>tren → trenuri</em>.</li></ul><p>Der Wortstamm kann sich ändern (<em>t → ț</em>). Lerne deshalb Singular und Plural zusammen.</p>"
+      },
+      "words": ["u04-w17", "u04-w18", "u04-w19", "u04-w20", "u04-w21", "u04-w22"],
+      "sentences": ["u04-s04", "u04-s05"],
+      "gaps": [
+        { "ro": "un băiat – doi ___", "de": "ein Junge – zwei Jungen", "answer": ["băieți"], "options": ["băieți", "băiați", "băiate", "băiatii"] },
+        { "ro": "un scaun – două ___", "de": "ein Stuhl – zwei Stühle", "answer": ["scaune"], "options": ["scaune", "scauni", "scaunuri", "scaunii"] },
+        { "ro": "un copil – doi ___", "de": "ein Kind – zwei Kinder", "answer": ["copii"], "options": ["copii", "copili", "copiți", "copile"] }
+      ]
+    },
+    {
+      "id": "u04-l5",
+      "title": "Plural: weiblich",
+      "tip": {
+        "title": "Plural bei Feminina",
+        "html": "<p>Feminine Nomen bilden den Plural auf <em>-e</em> oder <em>-i</em>:</p><ul><li><em>masă → mese</em>, <em>casă → case</em>, <em>fată → fete</em></li><li><em>carte → cărți</em>, <em>femeie → femei</em>, <em>soră → surori</em></li></ul><p>Merke: Neutra haben im Plural dieselben Endungen wie Feminina (<em>scaune</em>, <em>mese</em>).</p>"
+      },
+      "words": ["u04-w23", "u04-w24", "u04-w25", "u04-w26", "u04-w27", "u04-w28", "u04-w29"],
+      "sentences": ["u04-s06"],
+      "gaps": [
+        { "ro": "o masă – două ___", "de": "ein Tisch – zwei Tische", "answer": ["mese"], "options": ["mese", "mase", "mesi", "măsi"] },
+        { "ro": "o casă – două ___", "de": "ein Haus – zwei Häuser", "answer": ["case"], "options": ["case", "casi", "casuri", "căși"] },
+        { "ro": "o carte – două ___", "de": "ein Buch – zwei Bücher", "answer": ["cărți"], "options": ["cărți", "carte", "cărțe", "cărtiți"] }
+      ]
+    },
+    { "id": "u04-test", "title": "Abschlusstest: Substantive", "test": true }
+  ]
+}

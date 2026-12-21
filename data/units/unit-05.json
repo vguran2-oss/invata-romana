@@ -1,0 +1,126 @@
+{
+  "id": "u05",
+  "title": "Der Artikel",
+  "emoji": "🔗",
+  "topic": "artikel",
+  "goal": "Du benutzt den unbestimmten Artikel und hängst den bestimmten Artikel als Endung an (băiat → băiatul).",
+  "tip": {
+    "title": "Der Artikel steht hinten",
+    "html": "<p>Der <strong>unbestimmte</strong> Artikel steht wie im Deutschen davor: <em>un băiat, o fată</em>. Der <strong>bestimmte</strong> Artikel ist eine <strong>Endung</strong> am Wort: <em>băiat → băiatul</em>, <em>casă → casa</em>. Das nennt man enklitischen Artikel.</p>"
+  },
+  "words": [
+    { "id": "u05-w01", "ro": "un băiat", "de": ["ein Junge"], "visual": "👦" },
+    { "id": "u05-w02", "ro": "o fată", "de": ["ein Mädchen"], "visual": "👧" },
+    { "id": "u05-w03", "ro": "un scaun", "de": ["ein Stuhl"], "visual": "🪑" },
+    { "id": "u05-w04", "ro": "o casă", "de": ["ein Haus"], "visual": "🏠" },
+    { "id": "u05-w05", "ro": "o carte", "de": ["ein Buch"], "visual": "📖" },
+    { "id": "u05-w06", "ro": "niște cărți", "de": ["einige Bücher", "ein paar Bücher"], "visual": "📚" },
+    { "id": "u05-w07", "ro": "băiatul", "de": ["der Junge", "Junge"], "visual": "👦", "strict": true },
+    { "id": "u05-w08", "ro": "copilul", "de": ["das Kind", "Kind"], "visual": "🧒", "strict": true },
+    { "id": "u05-w09", "ro": "fratele", "de": ["der Bruder", "Bruder"], "visual": "👦", "strict": true },
+    { "id": "u05-w10", "ro": "scaunul", "de": ["der Stuhl", "Stuhl"], "visual": "🪑", "strict": true },
+    { "id": "u05-w11", "ro": "paharul", "de": ["das Glas", "Glas"], "visual": "🥛", "strict": true },
+    { "id": "u05-w12", "ro": "omul", "de": ["der Mensch", "Mensch"], "visual": "🧍", "strict": true },
+    { "id": "u05-w13", "ro": "casa", "de": ["das Haus", "Haus"], "visual": "🏠", "strict": true },
+    { "id": "u05-w14", "ro": "fata", "de": ["das Mädchen", "Mädchen"], "visual": "👧", "strict": true },
+    { "id": "u05-w15", "ro": "masa", "de": ["der Tisch", "Tisch"], "visual": "🪵", "strict": true },
+    { "id": "u05-w16", "ro": "mama", "de": ["die Mutter", "Mutter", "Mama"], "visual": "👩", "strict": true },
+    { "id": "u05-w17", "ro": "cartea", "de": ["das Buch", "Buch"], "visual": "📖", "strict": true },
+    { "id": "u05-w18", "ro": "femeia", "de": ["die Frau", "Frau"], "visual": "👩", "strict": true },
+    { "id": "u05-w19", "ro": "băieții", "de": ["die Jungen", "Jungen"], "visual": "👦", "strict": true },
+    { "id": "u05-w20", "ro": "copiii", "de": ["die Kinder", "Kinder"], "visual": "🧒", "strict": true },
+    { "id": "u05-w21", "ro": "scaunele", "de": ["die Stühle", "Stühle"], "visual": "🪑", "strict": true },
+    { "id": "u05-w22", "ro": "mesele", "de": ["die Tische", "Tische"], "visual": "🪵", "strict": true },
+    { "id": "u05-w23", "ro": "casele", "de": ["die Häuser", "Häuser"], "visual": "🏘️", "strict": true },
+    { "id": "u05-w24", "ro": "cărțile", "de": ["die Bücher", "Bücher"], "visual": "📚", "strict": true },
+    { "id": "u05-w25", "ro": "unde", "de": ["wo"], "visual": "❓" },
+    { "id": "u05-w26", "ro": "aici", "de": ["hier"], "visual": "📍" },
+    { "id": "u05-w27", "ro": "acolo", "de": ["dort"], "visual": "👉" },
+    { "id": "u05-w28", "ro": "acasă", "de": ["zu Hause", "daheim"], "visual": "🏡" },
+    { "id": "u05-w29", "ro": "pe", "de": ["auf"], "visual": "⬆️" },
+    { "id": "u05-w30", "ro": "la", "de": ["zu", "in", "bei"], "visual": "➡️" }
+  ],
+  "sentences": [
+    { "id": "u05-s01", "ro": "Unde este cartea?", "de": ["Wo ist das Buch?"] },
+    { "id": "u05-s02", "ro": "Cartea este aici.", "de": ["Das Buch ist hier."] },
+    { "id": "u05-s03", "ro": "Unde este băiatul?", "de": ["Wo ist der Junge?"] },
+    { "id": "u05-s04", "ro": "Băiatul este acasă.", "de": ["Der Junge ist zu Hause.", "Der Junge ist daheim."] },
+    { "id": "u05-s05", "ro": "Paharul este pe masă.", "de": ["Das Glas ist auf dem Tisch.", "Das Glas steht auf dem Tisch."] },
+    { "id": "u05-s06", "ro": "Unde sunt copiii?", "de": ["Wo sind die Kinder?"] },
+    { "id": "u05-s07", "ro": "Copiii sunt la școală.", "de": ["Die Kinder sind in der Schule.", "Die Kinder sind in der Schule"] }
+  ],
+  "lessons": [
+    {
+      "id": "u05-l1",
+      "title": "Unbestimmter Artikel",
+      "tip": {
+        "title": "un, o, niște",
+        "html": "<ul><li><strong>un</strong> vor männlichen und sächlichen Nomen: <em>un băiat, un scaun</em></li><li><strong>o</strong> vor weiblichen Nomen: <em>o fată, o casă, o carte</em></li><li><strong>niște</strong> im Plural („einige“): <em>niște cărți</em></li></ul>"
+      },
+      "words": ["u05-w01", "u05-w02", "u05-w03", "u05-w04", "u05-w05", "u05-w06"],
+      "quiz": [
+        { "q": "Welcher Artikel passt zu „fată“ (weiblich)?", "options": ["o", "un", "niște", "ul"], "answer": "o", "explain": "Weiblich: o fată." }
+      ],
+      "gaps": [
+        { "ro": "___ copil", "de": "ein Kind", "answer": ["un"], "options": ["un", "o", "ul", "le"] },
+        { "ro": "___ femeie", "de": "eine Frau", "answer": ["o"], "options": ["o", "un", "ul", "le"] }
+      ]
+    },
+    {
+      "id": "u05-l2",
+      "title": "Bestimmter Artikel: m und n",
+      "tip": {
+        "title": "Endungen -ul und -le",
+        "html": "<p>Bei männlichen und sächlichen Nomen hängst du <strong>-ul</strong> an: <em>băiat → băiatul</em>, <em>copil → copilul</em>, <em>scaun → scaunul</em>, <em>pahar → paharul</em>, <em>om → omul</em>.<br>Endet das Wort auf <em>-e</em>, kommt <strong>-le</strong>: <em>frate → fratele</em>, <em>nume → numele</em>.</p>"
+      },
+      "words": ["u05-w07", "u05-w08", "u05-w09", "u05-w10", "u05-w11", "u05-w12"],
+      "gaps": [
+        { "ro": "Băiat___ este aici.", "de": "Der Junge ist hier.", "answer": ["ul"], "options": ["ul", "a", "le", "ii"] },
+        { "ro": "Frate___ este aici.", "de": "Der Bruder ist hier.", "answer": ["le"], "options": ["le", "ul", "a", "ii"] },
+        { "ro": "Scaun___ este aici.", "de": "Der Stuhl ist hier.", "answer": ["ul"], "options": ["ul", "le", "a", "ii"] }
+      ]
+    },
+    {
+      "id": "u05-l3",
+      "title": "Bestimmter Artikel: weiblich",
+      "tip": {
+        "title": "Endung -a",
+        "html": "<p>Feminine Nomen bekommen <strong>-a</strong>:</p><ul><li><em>-ă</em> wird zu <em>-a</em>: <em>casă → casa, fată → fata, masă → masa, mamă → mama</em></li><li><em>-e</em> + a: <em>carte → cartea</em></li><li><em>-ie</em> wird <em>-ia</em>: <em>femeie → femeia</em></li></ul><p>Achte genau auf die Schreibweise: <em>casă</em> (ein Haus) und <em>casa</em> (das Haus) sind verschiedene Formen.</p>"
+      },
+      "words": ["u05-w13", "u05-w14", "u05-w15", "u05-w16", "u05-w17", "u05-w18"],
+      "gaps": [
+        { "ro": "Cas___ este aici.", "de": "Das Haus ist hier.", "answer": ["a"], "options": ["a", "ul", "le", "ii"] },
+        { "ro": "Carte___ este aici.", "de": "Das Buch ist hier.", "answer": ["a"], "options": ["a", "ul", "le", "ii"] },
+        { "ro": "Femei___ este aici.", "de": "Die Frau ist hier.", "answer": ["a"], "options": ["a", "ea", "ul", "le"] }
+      ]
+    },
+    {
+      "id": "u05-l4",
+      "title": "Bestimmter Artikel: Plural",
+      "tip": {
+        "title": "-ii und -le",
+        "html": "<ul><li>Männliche Plurale auf <em>-i</em> bekommen ein weiteres <strong>-i</strong>: <em>copii → copiii</em>, <em>băieți → băieții</em>.</li><li>Weibliche und sächliche Plurale bekommen <strong>-le</strong>: <em>mese → mesele</em>, <em>scaune → scaunele</em>, <em>case → casele</em>, <em>cărți → cărțile</em>.</li></ul>"
+      },
+      "words": ["u05-w19", "u05-w20", "u05-w21", "u05-w22", "u05-w23", "u05-w24"],
+      "gaps": [
+        { "ro": "Copii___ sunt aici.", "de": "Die Kinder sind hier.", "answer": ["i"], "options": ["i", "le", "ul", "a"] },
+        { "ro": "Mese___ sunt aici.", "de": "Die Tische sind hier.", "answer": ["le"], "options": ["le", "i", "ul", "a"] },
+        { "ro": "Case___ sunt aici.", "de": "Die Häuser sind hier.", "answer": ["le"], "options": ["le", "i", "ul", "a"] }
+      ]
+    },
+    {
+      "id": "u05-l5",
+      "title": "Wo ist …?",
+      "tip": {
+        "title": "Artikel im Satz",
+        "html": "<p>Jetzt wendest du den Artikel an: <strong>Unde este cartea?</strong> (Wo ist das Buch?) – <strong>Cartea este aici.</strong> Kleine Wörter wie <em>aici, acolo, acasă, pe, la</em> brauchst du ständig. <em>la școală</em> heißt „in der Schule“.</p>"
+      },
+      "words": ["u05-w25", "u05-w26", "u05-w27", "u05-w28", "u05-w29", "u05-w30"],
+      "sentences": ["u05-s01", "u05-s02", "u05-s03", "u05-s04", "u05-s05", "u05-s06", "u05-s07"],
+      "gaps": [
+        { "ro": "___ este cartea?", "de": "Wo ist das Buch?", "answer": ["Unde"], "options": ["Unde", "Aici", "Acolo", "Acasă"] }
+      ]
+    },
+    { "id": "u05-test", "title": "Abschlusstest: Artikel", "test": true }
+  ]
+}

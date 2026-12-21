@@ -454,6 +454,21 @@
   width: 120px;
   height: 120px;
 }
+.tip-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+.tip-table td,
+.tip-table th {
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+}
+.tip-table th {
+  background: color-mix(in srgb, var(--btn) 12%, var(--surface));
+}
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -64,6 +64,18 @@ test('checkAnswer: Deutsche Antworten – Umlaute und ß tolerant', () => {
   assert.equal(checkAnswer('ar', 'aer').result, 'wrong'); // ae-Faltung gilt nur für Deutsch
 });
 
+test('checkAnswer: deutscher Artikel weggelassen = fast richtig, falscher Artikel = falsch', () => {
+  const acc = ['der Junge'];
+  assert.equal(checkAnswer('der Junge', acc, { lang: 'de' }).result, 'correct');
+  const r = checkAnswer('Junge', acc, { lang: 'de' });
+  assert.equal(r.result, 'almost');
+  assert.ok(/Artikel/.test(r.hint));
+  assert.equal(checkAnswer('ein Junge', acc, { lang: 'de' }).result, 'wrong', 'falscher Artikel ist ein echter Fehler');
+  assert.equal(checkAnswer('die Junge', acc, { lang: 'de' }).result, 'wrong');
+  assert.equal(checkAnswer('Junge', acc, { lang: 'de', strict: true }).result, 'wrong');
+  assert.equal(checkAnswer('Junge', ['Junge'], { lang: 'de' }).result, 'correct');
+});
+
 test('checkTiles: exakte Reihenfolge, mehrere Lösungen', () => {
   assert.equal(checkTiles(['Mă', 'numesc', 'Ana'], ['Mă numesc Ana']).result, 'correct');
   assert.equal(checkTiles(['Ana', 'Mă', 'numesc'], ['Mă numesc Ana']).result, 'wrong');

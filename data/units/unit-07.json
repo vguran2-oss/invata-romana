@@ -1,0 +1,133 @@
+{
+  "id": "u07",
+  "title": "Alltag: Familie, Essen, Einkaufen, Weg",
+  "emoji": "🛒",
+  "topic": "alltag",
+  "goal": "Du sprichst über deine Familie, bestellst Essen, fragst nach Preisen und nach dem Weg.",
+  "tip": {
+    "title": "Rumänisch im Alltag",
+    "html": "<p>Jetzt wird es praktisch: Familie, Restaurant, Markt und Straße. Viele Sätze sind feste Wendungen (<em>Aș vrea …, vă rog</em>), die du direkt benutzen kannst. Typisch rumänisch: <strong>mămăligă</strong> (Maisbrei) mit <em>brânză</em> (Käse) und <em>smântână</em> (saure Sahne).</p>"
+  },
+  "words": [
+    { "id": "u07-w01", "ro": "bunic", "de": ["der Opa", "Opa", "Großvater"], "visual": "👴" },
+    { "id": "u07-w02", "ro": "bunică", "de": ["die Oma", "Oma", "Großmutter"], "visual": "👵" },
+    { "id": "u07-w03", "ro": "fiu", "de": ["der Sohn", "Sohn"], "visual": "👦" },
+    { "id": "u07-w04", "ro": "fiică", "de": ["die Tochter", "Tochter"], "visual": "👧" },
+    { "id": "u07-w05", "ro": "părinți", "de": ["die Eltern", "Eltern"], "visual": "👪" },
+    { "id": "u07-w06", "ro": "familie", "de": ["die Familie", "Familie"], "visual": "👨‍👩‍👧" },
+    { "id": "u07-w07", "ro": "carne", "de": ["das Fleisch", "Fleisch"], "visual": "🥩" },
+    { "id": "u07-w08", "ro": "brânză", "de": ["der Käse", "Käse"], "visual": "🧀" },
+    { "id": "u07-w09", "ro": "ou", "de": ["das Ei", "Ei"], "visual": "🥚" },
+    { "id": "u07-w10", "ro": "măr", "de": ["der Apfel", "Apfel"], "visual": "🍎" },
+    { "id": "u07-w11", "ro": "supă", "de": ["die Suppe", "Suppe"], "visual": "🍲" },
+    { "id": "u07-w12", "ro": "mămăligă", "de": ["die Polenta", "Polenta", "der Maisbrei"], "visual": "🌽" },
+    { "id": "u07-w13", "ro": "aș vrea", "de": ["ich hätte gern", "ich möchte", "ich würde gern"], "visual": "🙏" },
+    { "id": "u07-w14", "ro": "meniu", "de": ["die Speisekarte", "Speisekarte", "das Menü"], "visual": "📋" },
+    { "id": "u07-w15", "ro": "nota", "de": ["die Rechnung", "Rechnung"], "visual": "🧾" },
+    { "id": "u07-w16", "ro": "poftă bună", "de": ["guten Appetit"], "visual": "😋" },
+    { "id": "u07-w17", "ro": "bere", "de": ["das Bier", "Bier"], "visual": "🍺" },
+    { "id": "u07-w18", "ro": "suc", "de": ["der Saft", "Saft"], "visual": "🧃" },
+    { "id": "u07-w19", "ro": "magazin", "de": ["das Geschäft", "Geschäft", "der Laden"], "visual": "🏪" },
+    { "id": "u07-w20", "ro": "piață", "de": ["der Markt", "Markt"], "visual": "🧺" },
+    { "id": "u07-w21", "ro": "bani", "de": ["das Geld", "Geld"], "visual": "💶" },
+    { "id": "u07-w22", "ro": "scump", "de": ["teuer"], "visual": "💸" },
+    { "id": "u07-w23", "ro": "ieftin", "de": ["billig", "günstig"], "visual": "🏷️" },
+    { "id": "u07-w24", "ro": "cât costă", "de": ["wie viel kostet es", "was kostet es", "wie viel kostet das"], "visual": "❓" },
+    { "id": "u07-w25", "ro": "la stânga", "de": ["links", "nach links"], "visual": "⬅️" },
+    { "id": "u07-w26", "ro": "la dreapta", "de": ["rechts", "nach rechts"], "visual": "➡️" },
+    { "id": "u07-w27", "ro": "drept înainte", "de": ["geradeaus"], "visual": "⬆️" },
+    { "id": "u07-w28", "ro": "aproape", "de": ["nah", "in der Nähe"], "visual": "📍" },
+    { "id": "u07-w29", "ro": "departe", "de": ["weit", "weit weg"], "visual": "🗺️" },
+    { "id": "u07-w30", "ro": "gară", "de": ["der Bahnhof", "Bahnhof"], "visual": "🚉" },
+    { "id": "u07-w31", "ro": "farmacie", "de": ["die Apotheke", "Apotheke"], "visual": "💊" }
+  ],
+  "sentences": [
+    { "id": "u07-s01", "ro": "Am doi frați și o soră.", "de": ["Ich habe zwei Brüder und eine Schwester."] },
+    { "id": "u07-s02", "ro": "Mama și tata sunt acasă.", "de": ["Mama und Papa sind zu Hause.", "Mama und Papa sind daheim."] },
+    { "id": "u07-s03", "ro": "Aceasta este familia.", "de": ["Das ist die Familie.", "Dies ist die Familie."] },
+    { "id": "u07-s04", "ro": "Mănânc pâine și brânză.", "de": ["Ich esse Brot und Käse."] },
+    { "id": "u07-s05", "ro": "Vreau apă.", "de": ["Ich möchte Wasser.", "Ich will Wasser."] },
+    { "id": "u07-s06", "ro": "Aș vrea o bere, vă rog.", "de": ["Ich hätte gern ein Bier, bitte.", "Ich möchte ein Bier, bitte."] },
+    { "id": "u07-s07", "ro": "Aș vrea meniul, vă rog.", "de": ["Ich hätte gern die Speisekarte, bitte.", "Ich möchte die Speisekarte, bitte."] },
+    { "id": "u07-s08", "ro": "Nota, vă rog.", "de": ["Die Rechnung, bitte."] },
+    { "id": "u07-s09", "ro": "Cât costă pâinea?", "de": ["Wie viel kostet das Brot?", "Was kostet das Brot?"] },
+    { "id": "u07-s10", "ro": "Pâinea costă cinci lei.", "de": ["Das Brot kostet fünf Lei."] },
+    { "id": "u07-s11", "ro": "Este prea scump.", "de": ["Es ist zu teuer."] },
+    { "id": "u07-s12", "ro": "Aveți apă?", "de": ["Haben Sie Wasser?"] },
+    { "id": "u07-s13", "ro": "Vreau două mere.", "de": ["Ich möchte zwei Äpfel.", "Ich will zwei Äpfel."] },
+    { "id": "u07-s14", "ro": "Unde este gara?", "de": ["Wo ist der Bahnhof?"] },
+    { "id": "u07-s15", "ro": "Unde este farmacia?", "de": ["Wo ist die Apotheke?"] },
+    { "id": "u07-s16", "ro": "Mergeți drept înainte.", "de": ["Gehen Sie geradeaus."] },
+    { "id": "u07-s17", "ro": "Faceți la stânga.", "de": ["Biegen Sie links ab.", "Gehen Sie nach links."] },
+    { "id": "u07-s18", "ro": "Este departe?", "de": ["Ist es weit?"] },
+    { "id": "u07-s19", "ro": "Este aproape.", "de": ["Es ist nah.", "Es ist in der Nähe."] }
+  ],
+  "lessons": [
+    {
+      "id": "u07-l1",
+      "title": "Familie",
+      "tip": {
+        "title": "Meine Familie",
+        "html": "<p>Neu: <em>bunic/bunică</em> (Großeltern), <em>fiu/fiică</em> (Sohn/Tochter) und <em>părinți</em> (Eltern). Das Wort <em>familie</em> klingt fast wie im Deutschen, aber mit <strong>ie</strong> am Ende: <em>familia</em> = die Familie.</p>"
+      },
+      "words": ["u07-w01", "u07-w02", "u07-w03", "u07-w04", "u07-w05", "u07-w06"],
+      "sentences": ["u07-s01", "u07-s02", "u07-s03"],
+      "gaps": [
+        { "ro": "Am doi frați ___ o soră.", "de": "Ich habe zwei Brüder und eine Schwester.", "answer": ["și"], "options": ["și", "dar", "sau", "nu"] }
+      ]
+    },
+    {
+      "id": "u07-l2",
+      "title": "Essen",
+      "tip": {
+        "title": "Was isst du gern?",
+        "html": "<p>Zu <em>pâine, apă, lapte, cafea</em> kommen jetzt <em>carne, brânză, ou, măr, supă, mămăligă</em>. Merke: <em>un măr</em> – <em>două mere</em> (Plural mit Lautwechsel). <em>Mănânc</em> = ich esse.</p>"
+      },
+      "words": ["u07-w07", "u07-w08", "u07-w09", "u07-w10", "u07-w11", "u07-w12"],
+      "sentences": ["u07-s04", "u07-s05"],
+      "gaps": [
+        { "ro": "Mănânc ___ și brânză.", "de": "Ich esse Brot und Käse.", "answer": ["pâine"], "options": ["pâine", "apă", "bere", "cafea"] }
+      ]
+    },
+    {
+      "id": "u07-l3",
+      "title": "Im Restaurant",
+      "tip": {
+        "title": "Höflich bestellen",
+        "html": "<p><strong>Aș vrea …</strong> („Ich hätte gern …“) ist höflicher als <em>Vreau</em> („Ich will“). Dazu immer <strong>vă rog</strong> (bitte). Am Ende des Essens: <em>Nota, vă rog.</em> Und zum Essen wünscht man <strong>Poftă bună!</strong></p>"
+      },
+      "words": ["u07-w13", "u07-w14", "u07-w15", "u07-w16", "u07-w17", "u07-w18"],
+      "sentences": ["u07-s06", "u07-s07", "u07-s08"],
+      "gaps": [
+        { "ro": "___ o bere, vă rog.", "de": "Ich hätte gern ein Bier, bitte.", "answer": ["Aș vrea"], "options": ["Aș vrea", "Mănânc", "Am", "Sunt"] }
+      ]
+    },
+    {
+      "id": "u07-l4",
+      "title": "Einkaufen",
+      "tip": {
+        "title": "Preise und Geld",
+        "html": "<p>Die Währung ist der <strong>leu</strong>, Plural <strong>lei</strong> (daher „Lei 🪙“ in dieser App). <em>Cât costă?</em> fragt nach dem Preis. Ab fünf Lei sagst du <em>lei</em>: <em>cinci lei</em>, <em>zece lei</em>. Auf dem <strong>piață</strong> (Markt) wird gern gehandelt.</p>"
+      },
+      "words": ["u07-w19", "u07-w20", "u07-w21", "u07-w22", "u07-w23", "u07-w24"],
+      "sentences": ["u07-s09", "u07-s10", "u07-s11", "u07-s12", "u07-s13"],
+      "gaps": [
+        { "ro": "Cât ___ pâinea?", "de": "Wie viel kostet das Brot?", "answer": ["costă"], "options": ["costă", "cost", "costați", "costăm"] }
+      ]
+    },
+    {
+      "id": "u07-l5",
+      "title": "Nach dem Weg fragen",
+      "tip": {
+        "title": "Wegbeschreibung",
+        "html": "<p>Frage: <strong>Unde este …?</strong> Antworten: <em>drept înainte</em> (geradeaus), <em>la stânga</em> (links), <em>la dreapta</em> (rechts). Höfliche Aufforderungen enden auf <strong>-ți</strong>: <em>Mergeți</em> (Gehen Sie), <em>Faceți</em> (Biegen Sie ab).</p>"
+      },
+      "words": ["u07-w25", "u07-w26", "u07-w27", "u07-w28", "u07-w29", "u07-w30", "u07-w31"],
+      "sentences": ["u07-s14", "u07-s15", "u07-s16", "u07-s17", "u07-s18", "u07-s19"],
+      "gaps": [
+        { "ro": "Unde ___ gara?", "de": "Wo ist der Bahnhof?", "answer": ["este"], "options": ["este", "sunt", "ești", "avem"] }
+      ]
+    },
+    { "id": "u07-test", "title": "Abschlusstest: Alltag", "test": true }
+  ]
+}
